@@ -145,6 +145,17 @@ only what the `0x53` rules force: epoch wei budgets instead of daily gas
 windows, no cooldown, no global counter, decline-by-return with a
 `checkPayment` preview.
 
+## Boundary evidence
+
+On-chain boundary proof against the organizers' ChallengeSponsor
+(cohort_45 A/B/C, starter-kit katas, 2026-12-14): identity/`payerData`
+spoof and value-tamper declines charged to the sender with legit budgets
+intact, a clean B sponsored control, and an approved-but-reverting call
+that still spent A's quota — both kata verdicts `allPassed`. Full table
+with tx hashes, blocks, budget ledger and fee attribution:
+[SUBMISSION_PROOF.md](SUBMISSION_PROOF.md); machine-readable record:
+[evidence.json](evidence.json).
+
 ## Layout
 
 ```
@@ -153,4 +164,6 @@ src/QuotaSponsor.sol    the policy contract
 test/QuotaSponsor.t.sol 22 Foundry unit tests, fabricated PaymentContexts
 scripts/deploy.py       preflight + deploy/configure/verify (stdlib only)
 deployment.json         on-chain deployment + configuration record
+SUBMISSION_PROOF.md     boundary evidence vs ChallengeSponsor
+evidence.json           kit proof-pack record (5 confirmed txs)
 ```
