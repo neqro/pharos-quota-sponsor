@@ -1,0 +1,77 @@
+{
+  "network": "Pharos Atlantic Testnet",
+  "chainId": 688689,
+  "quotaSponsor": "0x9649e9b2fec5508e7ce74d99c00dea1ee1ef671e",
+  "deployer": "0x5e1c12e438046faf25e732aef2d21556121e7323",
+  "constructorCaps": {
+    "perCallGasCap": 500000,
+    "maxFeePerGasCapWei": 20000000000,
+    "maxValueWei": 0
+  },
+  "allowlist": [
+    {
+      "target": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+      "selector": "0xa444f5e9",
+      "signature": "run(uint256)"
+    }
+  ],
+  "accounts": {
+    "A": {
+      "address": "0x5e1c12e438046faf25e732aef2d21556121e7323",
+      "authorized": true,
+      "countLimit": 20,
+      "usedCount": 0,
+      "weiBudget": "20000000000000000",
+      "usedWei": "0",
+      "remainingBudgetWei": "20000000000000000"
+    },
+    "B": {
+      "address": "0x6e1ce86c1e0f34494a6978b18a8d1fd4fd97e5a3",
+      "authorized": true,
+      "countLimit": 5,
+      "usedCount": 0,
+      "weiBudget": "10000000000000000",
+      "usedWei": "0",
+      "remainingBudgetWei": "10000000000000000"
+    },
+    "C": {
+      "address": "0xbd6b6b9770078f909bf4e0d13b933e653d36d282",
+      "authorized": false,
+      "countLimit": 0,
+      "usedCount": 0,
+      "weiBudget": "0",
+      "usedWei": "0",
+      "remainingBudgetWei": "0"
+    }
+  },
+  "deployerBalanceBeforeWei": "5027656000000000",
+  "deployerBalanceAfterWei": "3816072000000000",
+  "txGasPriceWei": 1000000000,
+  "sponsorRegistryTouched": false,
+  "txs": [
+    {
+      "label": "deploy QuotaSponsor",
+      "hash": "0x99fa2492eb370353bba061ffdf67e45452a491838cad25af8bc4d2188d7d4381",
+      "blockNumber": 34612817,
+      "gasUsed": 1021852
+    },
+    {
+      "label": "setAllowlist ReferenceApp run(uint256)",
+      "hash": "0x0fbb6c578707ad14b061d5db9cae8e6e886fe2243c95b2e70c077155da44be46",
+      "blockNumber": 34612823,
+      "gasUsed": 48594
+    },
+    {
+      "label": "grantBudget A",
+      "hash": "0x68bec50b345ae7871c79a2b41db11a3190195f47c033af10b6b9f800e481396f",
+      "blockNumber": 34612828,
+      "gasUsed": 70569
+    },
+    {
+      "label": "grantBudget B",
+      "hash": "0x4cbb5afc9f8aece2708de824108a14765d1ee31f8b871ff31ca50d16fc8c6d83",
+      "blockNumber": 34612834,
+      "gasUsed": 70569
+    }
+  ]
+}
