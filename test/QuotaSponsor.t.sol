@@ -1,8 +1,64 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-import {ISponsor} from "../src/ISponsor.sol";
+import {ISponsor, ISponsorRegistry} from "../src/ISponsor.sol";
 import {QuotaSponsor} from "../src/QuotaSponsor.sol";
+
+/// @dev SponsorRegistry stand-in with the real vault semantics that matter
+///      here: vaults keyed by msg.sender, full-balance-only withdraw,
+///      claim() pays the pending amount to msg.sender.
+contract MockSponsorRegistry is ISponsorRegistry {
+    mapping(address => uint256) public locked;
+    mapping(address => uint256) public caps;
+    mapping(address => uint256) public pending;
+
+    function lock() external payable {
+        locked[msg.sender] += msg.value;
+    }
+
+    function lockFor(address sponsor) external payable {
+        locked[sponsor] += msg.value;
+    }
+
+    function lockedBalanceOf(address sponsor) external view returns (uint256) {
+        return locked[sponsor];
+    }
+
+    function setMaxGasPrice(uint256 maxGasPrice) external {
+        caps[msg.sender] = maxGasPrice;
+    }
+
+    function maxGasPriceOf(address sponsor) external view returns (uint256) {
+        return caps[sponsor];
+    }
+
+    function withdraw(uint256 amount) external {
+        require(amount == locked[msg.sender], "must withdraw full balance");
+        require(amount > 0, "nothing locked");
+        locked[msg.sender] = 0;
+        pending[msg.sender] = amount;
+    }
+
+    function claim() external {
+        uint256 amount = pending[msg.sender];
+        require(amount > 0, "nothing to claim");
+        pending[msg.sender] = 0;
+        (bool sent, ) = msg.sender.call{value: amount}("");
+        require(sent, "claim payout failed");
+    }
+
+    function withdrawalOf(address sponsor)
+        external
+        view
+        returns (uint256 amount, uint256 readyBlock)
+    {
+        return (pending[sponsor], 0);
+    }
+
+    function getWithdrawDelayBlocks() external pure returns (uint256) {
+        return 256;
+    }
+}
 
 /// @dev Minimal cheatcode surface, declared locally so the test suite has
 ///      zero external dependencies (no forge-std checkout needed).
@@ -11,6 +67,7 @@ interface Vm {
     function startPrank(address msgSender) external;
     function stopPrank() external;
     function expectRevert() external;
+    function deal(address account, uint256 newBalance) external;
 }
 
 /// @title QuotaSponsor unit tests with fabricated PaymentContexts.
@@ -34,9 +91,15 @@ contract QuotaSponsorTest {
     uint256 internal constant DEFAULT_RESERVED = 0.001 ether;
 
     QuotaSponsor internal sponsor;
+    MockSponsorRegistry internal registry;
+
+    /// @dev The test contract is the sponsor owner; it must accept the
+    ///      claim() sweep back.
+    receive() external payable {}
 
     function setUp() public {
-        sponsor = new QuotaSponsor(GAS_CAP, FEE_CAP, 0);
+        registry = new MockSponsorRegistry();
+        sponsor = new QuotaSponsor(address(registry), GAS_CAP, FEE_CAP, 0);
         sponsor.setAllowlist(REF_APP, bytes4(keccak256("run(uint256)")), true);
         sponsor.grantBudget(A, 20, 0.02 ether);
         sponsor.grantBudget(B, 5, 0.01 ether);
@@ -339,5 +402,90 @@ contract QuotaSponsorTest {
         vm.stopPrank();
         // And C still has no quota after trying to grant itself some.
         _assertFalse(_willPayAs(C, _ctx(C)), "C cannot self-grant");
+    }
+
+    // ---------------- SponsorRegistry vault wrappers ----------------
+
+    function testVaultCapStartsZeroThenSet() public {
+        // The exact failure Code flagged: cap 0 = no 0x53 admission.
+        _assertEq(registry.maxGasPriceOf(address(sponsor)), 0, "cap starts at 0");
+        sponsor.setVaultMaxGasPrice(10 gwei);
+        _assertEq(
+            registry.maxGasPriceOf(address(sponsor)), 10 gwei, "cap set via wrapper"
+        );
+    }
+
+    function testFundAndLockAndLockedBalance() public {
+        vm.deal(address(this), 300 ether);
+        sponsor.fundAndLock{value: 205 ether}();
+        _assertEq(sponsor.lockedBalance(), 205 ether, "locked via fundAndLock");
+        _assertEq(
+            registry.lockedBalanceOf(address(sponsor)), 205 ether, "registry agrees"
+        );
+    }
+
+    function testWithdrawFullBalanceThenClaimSweepsToOwner() public {
+        vm.deal(address(this), 300 ether);
+        sponsor.setVaultMaxGasPrice(10 gwei);
+        sponsor.fundAndLock{value: 205 ether}();
+
+        sponsor.withdraw();
+        _assertEq(sponsor.lockedBalance(), 0, "vault emptied by withdraw");
+        (uint256 pendingAmt, ) = registry.withdrawalOf(address(sponsor));
+        _assertEq(pendingAmt, 205 ether, "full balance pending exit");
+
+        uint256 ownerBefore = address(this).balance;
+        sponsor.claim();
+        _assertEq(
+            address(this).balance, ownerBefore + 205 ether, "claim swept to owner"
+        );
+        _assertEq(address(sponsor).balance, 0, "nothing stranded in sponsor");
+    }
+
+    function testReceiveAcceptsPlainTransfer() public {
+        vm.deal(address(this), 1 ether);
+        (bool sent, ) = address(sponsor).call{value: 0.5 ether}("");
+        _assertTrue(sent, "receive() accepts PROS");
+        _assertEq(address(sponsor).balance, 0.5 ether, "balance held");
+    }
+
+    function testClaimSweepsStrayBalanceToo() public {
+        vm.deal(address(this), 300 ether);
+        sponsor.fundAndLock{value: 10 ether}();
+        (bool sent, ) = address(sponsor).call{value: 1 ether}("");
+        _assertTrue(sent, "stray transfer in");
+        sponsor.withdraw();
+        uint256 ownerBefore = address(this).balance;
+        sponsor.claim();
+        _assertEq(
+            address(this).balance,
+            ownerBefore + 11 ether,
+            "claim sweeps exit + stray balance"
+        );
+    }
+
+    function testVaultWrappersOnlyOwner() public {
+        vm.deal(C, 10 ether);
+        vm.startPrank(C);
+        vm.expectRevert();
+        sponsor.setVaultMaxGasPrice(1 gwei);
+        vm.expectRevert();
+        sponsor.fundAndLock{value: 1 ether}();
+        vm.expectRevert();
+        sponsor.withdraw();
+        vm.expectRevert();
+        sponsor.claim();
+        vm.stopPrank();
+        _assertEq(registry.maxGasPriceOf(address(sponsor)), 0, "cap untouched by C");
+    }
+
+    function testWithdrawWithNothingLockedReverts() public {
+        vm.expectRevert();
+        sponsor.withdraw();
+    }
+
+    function testClaimWithNothingPendingReverts() public {
+        vm.expectRevert();
+        sponsor.claim();
     }
 }

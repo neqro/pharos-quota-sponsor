@@ -1,13 +1,16 @@
 {
   "network": "Pharos Atlantic Testnet",
   "chainId": 688689,
-  "quotaSponsor": "0x9649e9b2fec5508e7ce74d99c00dea1ee1ef671e",
+  "quotaSponsor": "0xe2931f39a866da63da7358cc558691b4d91ab100",
   "deployer": "0x5e1c12e438046faf25e732aef2d21556121e7323",
+  "sponsorRegistry": "0x6971878d08a820dcd2ac83a879752788ade4f6c5",
   "constructorCaps": {
     "perCallGasCap": 500000,
-    "maxFeePerGasCapWei": 20000000000,
+    "maxFeePerGasCapWei": 10000000000,
     "maxValueWei": 0
   },
+  "vaultMaxGasPriceWei": 10000000000,
+  "vaultLockedBalanceWei": "0",
   "allowlist": [
     {
       "target": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
@@ -44,34 +47,117 @@
       "remainingBudgetWei": "0"
     }
   },
-  "deployerBalanceBeforeWei": "5027656000000000",
-  "deployerBalanceAfterWei": "3816072000000000",
+  "deployerBalanceBeforeWei": "3758723000000000",
+  "deployerBalanceAfterWei": "2065423000000000",
   "txGasPriceWei": 1000000000,
-  "sponsorRegistryTouched": false,
+  "sponsorRegistryTouched": true,
   "txs": [
     {
       "label": "deploy QuotaSponsor",
-      "hash": "0x99fa2492eb370353bba061ffdf67e45452a491838cad25af8bc4d2188d7d4381",
-      "blockNumber": 34612817,
-      "gasUsed": 1021852
+      "hash": "0xafe7369a7803c9adf8df0f9af96792914565be1781aeb41e0785b5c3da121237",
+      "blockNumber": 34691806,
+      "gasUsed": 1443031
     },
     {
       "label": "setAllowlist ReferenceApp run(uint256)",
-      "hash": "0x0fbb6c578707ad14b061d5db9cae8e6e886fe2243c95b2e70c077155da44be46",
-      "blockNumber": 34612823,
-      "gasUsed": 48594
+      "hash": "0x5d5197bc546d74168e6cea6f57c856919b32c6e88fdea17d3a987dca7bbd2c91",
+      "blockNumber": 34691813,
+      "gasUsed": 48616
     },
     {
       "label": "grantBudget A",
-      "hash": "0x68bec50b345ae7871c79a2b41db11a3190195f47c033af10b6b9f800e481396f",
-      "blockNumber": 34612828,
-      "gasUsed": 70569
+      "hash": "0x609a54f2b4fe8dd9e26dc311581bd910435370cea371ca3323a6e0305ff28f32",
+      "blockNumber": 34691820,
+      "gasUsed": 70503
     },
     {
       "label": "grantBudget B",
-      "hash": "0x4cbb5afc9f8aece2708de824108a14765d1ee31f8b871ff31ca50d16fc8c6d83",
-      "blockNumber": 34612834,
-      "gasUsed": 70569
+      "hash": "0x4f2b88a5065a52fa7b410041ae6b02a039b6688810c531d0678d57255192c2b7",
+      "blockNumber": 34691826,
+      "gasUsed": 70503
+    },
+    {
+      "label": "setVaultMaxGasPrice 10 gwei",
+      "hash": "0xf40213c7a3c3b6329de0d886d1cc4aa1700c215f1bfa40a2f5a03d69245becc9",
+      "blockNumber": 34691899,
+      "gasUsed": 60647
     }
-  ]
+  ],
+  "supersededDeployment": {
+    "network": "Pharos Atlantic Testnet",
+    "chainId": 688689,
+    "quotaSponsor": "0x9649e9b2fec5508e7ce74d99c00dea1ee1ef671e",
+    "deployer": "0x5e1c12e438046faf25e732aef2d21556121e7323",
+    "constructorCaps": {
+      "perCallGasCap": 500000,
+      "maxFeePerGasCapWei": 20000000000,
+      "maxValueWei": 0
+    },
+    "allowlist": [
+      {
+        "target": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "selector": "0xa444f5e9",
+        "signature": "run(uint256)"
+      }
+    ],
+    "accounts": {
+      "A": {
+        "address": "0x5e1c12e438046faf25e732aef2d21556121e7323",
+        "authorized": true,
+        "countLimit": 20,
+        "usedCount": 0,
+        "weiBudget": "20000000000000000",
+        "usedWei": "0",
+        "remainingBudgetWei": "20000000000000000"
+      },
+      "B": {
+        "address": "0x6e1ce86c1e0f34494a6978b18a8d1fd4fd97e5a3",
+        "authorized": true,
+        "countLimit": 5,
+        "usedCount": 0,
+        "weiBudget": "10000000000000000",
+        "usedWei": "0",
+        "remainingBudgetWei": "10000000000000000"
+      },
+      "C": {
+        "address": "0xbd6b6b9770078f909bf4e0d13b933e653d36d282",
+        "authorized": false,
+        "countLimit": 0,
+        "usedCount": 0,
+        "weiBudget": "0",
+        "usedWei": "0",
+        "remainingBudgetWei": "0"
+      }
+    },
+    "deployerBalanceBeforeWei": "5027656000000000",
+    "deployerBalanceAfterWei": "3816072000000000",
+    "txGasPriceWei": 1000000000,
+    "sponsorRegistryTouched": false,
+    "txs": [
+      {
+        "label": "deploy QuotaSponsor",
+        "hash": "0x99fa2492eb370353bba061ffdf67e45452a491838cad25af8bc4d2188d7d4381",
+        "blockNumber": 34612817,
+        "gasUsed": 1021852
+      },
+      {
+        "label": "setAllowlist ReferenceApp run(uint256)",
+        "hash": "0x0fbb6c578707ad14b061d5db9cae8e6e886fe2243c95b2e70c077155da44be46",
+        "blockNumber": 34612823,
+        "gasUsed": 48594
+      },
+      {
+        "label": "grantBudget A",
+        "hash": "0x68bec50b345ae7871c79a2b41db11a3190195f47c033af10b6b9f800e481396f",
+        "blockNumber": 34612828,
+        "gasUsed": 70569
+      },
+      {
+        "label": "grantBudget B",
+        "hash": "0x4cbb5afc9f8aece2708de824108a14765d1ee31f8b871ff31ca50d16fc8c6d83",
+        "blockNumber": 34612834,
+        "gasUsed": 70569
+      }
+    ]
+  }
 }

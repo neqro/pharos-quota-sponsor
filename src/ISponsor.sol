@@ -39,3 +39,28 @@ interface ISponsor {
     ///         block.number / blockhash, no external calls.
     function willPay(PaymentContext calldata ctx) external returns (bool);
 }
+
+/// @title ISponsorRegistry — Pharos SponsorRegistry vault interface.
+/// @notice Mirrors the starter kit's ISponsorRegistry (Atlantic registry at
+///         0x6971878d08a820dcd2ac83a879752788ade4f6c5). The registry keys
+///         every vault by msg.sender, so a contract sponsor must wrap these
+///         calls itself: nobody else can set its gas-price cap, request its
+///         exit, or claim its funds.
+interface ISponsorRegistry {
+    function lock() external payable;
+    function lockFor(address sponsor) external payable;
+    function lockedBalanceOf(address sponsor) external view returns (uint256);
+    function setMaxGasPrice(uint256 maxGasPrice) external;
+    function maxGasPriceOf(address sponsor) external view returns (uint256);
+    /// @dev `amount` must equal the full locked balance. Sponsorship stops
+    ///      while the exit is pending.
+    function withdraw(uint256 amount) external;
+    /// @dev Callable once `getWithdrawDelayBlocks()` blocks have passed
+    ///      since `withdraw`. Pays the pending amount to msg.sender.
+    function claim() external;
+    function withdrawalOf(address sponsor)
+        external
+        view
+        returns (uint256 amount, uint256 readyBlock);
+    function getWithdrawDelayBlocks() external view returns (uint256);
+}

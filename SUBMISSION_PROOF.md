@@ -1,7 +1,7 @@
 # Submission proof — boundary evidence vs ChallengeSponsor
 
 Track 1 (policy contract) entry: **QuotaSponsor**
-`0x9649e9b2fec5508e7ce74d99c00dea1ee1ef671e` on Pharos Atlantic
+`0xe2931f39a866da63da7358cc558691b4d91ab100` on Pharos Atlantic
 (chainId `688689`). The on-chain boundary requirement was met against the
 organizers' **ChallengeSponsor**
 `0xfa219F1493D5ee63cEbC266327E40F0A299D431B` (SponsorRegistry vault
@@ -15,6 +15,21 @@ Attribution method: per-transaction `0x53` envelope,
 payer policy logs (`CHALLENGE_QUOTA_RESERVED`) — independent of shared
 vault balance noise. Machine-readable record: [`evidence.json`](evidence.json)
 (kit `proof-pack` output; secret scan passed).
+
+> **Redeploy note (2026-12-15).** The kata evidence below was produced
+> against the organizers' ChallengeSponsor, as required, and is unaffected
+> by our own deployment. Our sponsor was first deployed at
+> `0x9649e9b2fec5508e7ce74d99c00dea1ee1ef671e`; on review, Code Cao noted
+> it lacked SponsorRegistry vault wrappers (`setMaxGasPrice` / `withdraw` /
+> `claim` / `receive()`), so Event Treasury funds could not be locked on
+> it. The wrappers were added following `QuotaGuardSponsorTemplate` and
+> the sponsor redeployed at
+> `0xe2931f39a866da63da7358cc558691b4d91ab100` with identical policy
+> configuration (allowlist, A/B budgets, C zero quota; internal
+> `maxFeePerGas` cap lowered to 10 gwei to match the vault cap) and
+> `setVaultMaxGasPrice(10 gwei)` called and verified on-chain
+> (`maxGasPriceOf` = 10 gwei, `lockedBalanceOf` = 0 pending the ~205 PROS
+> lock). Full record: [`deployment.json`](deployment.json).
 
 ## Starting state (preflight, block 34613033)
 

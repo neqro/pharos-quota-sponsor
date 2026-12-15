@@ -8,11 +8,15 @@ from the COHORT_ENV environment variable (line PRIVATE_KEY_A=0x...); the key
 value is never printed or logged.
 
 Usage:
+    python3 scripts/deploy.py dry-run    # offline: print exact calldata plan
     python3 scripts/deploy.py preflight
     COHORT_ENV=/path/to/cohort.env python3 scripts/deploy.py deploy
 
-Deploy does NOT touch SponsorRegistry (no setMaxGasPrice / lock): funding
-and locking are separate, explicitly approved steps.
+Deploy configures allowlist + budgets and calls setVaultMaxGasPrice(10 gwei)
+through the sponsor's own wrapper (the registry only accepts the cap from
+the sponsor contract itself; cap 0 means no 0x53 admission). It does NOT
+lock funds: locking the Event Treasury PROS is Code's step once he reviews
+the new address.
 """
 import hashlib
 import hmac as hmac_mod
@@ -32,9 +36,14 @@ ACCOUNT_A = "0x5e1c12e438046faf25e732aef2d21556121e7323"
 ACCOUNT_B = "0x6e1ce86c1e0f34494a6978b18a8d1fd4fd97e5a3"
 ACCOUNT_C = "0xbd6b6b9770078f909bf4e0d13b933e653d36d282"
 
-# Constructor caps: per-call gas, maxFeePerGas (20 gwei, matching the planned
-# SponsorRegistry gas-price cap), value (0 = sponsor pays gas only).
-CTOR_ARGS = (500_000, 20_000_000_000, 0)
+# Constructor args: SponsorRegistry, per-call gas cap, maxFeePerGas cap,
+# value cap (0 = sponsor pays gas only). The internal fee cap matches the
+# 10 gwei vault cap below: node admission rejects maxFeePerGas above the
+# registry cap anyway, so willPay should never approve above it either.
+CTOR_ARGS = (SPONSOR_REGISTRY, 500_000, 10_000_000_000, 0)
+# Vault gas-price cap set right after deploy, per Code Cao's review:
+# 10 gwei = the 205 PROS water-level tier on Atlantic.
+VAULT_MAX_GAS_PRICE = 10_000_000_000  # 10 gwei in wei
 # Budgets mirroring the challenge shape: A experiments, B clean control,
 # C never granted (zero quota).
 GRANT_A = (20, 20_000_000_000_000_000)   # countLimit, weiBudget = 0.02 PROS
@@ -344,6 +353,8 @@ def deploy():
          + word(ACCOUNT_A) + word(GRANT_A[0]) + word(GRANT_A[1])),
         ("grantBudget B", selector("grantBudget(address,uint64,uint256)")
          + word(ACCOUNT_B) + word(GRANT_B[0]) + word(GRANT_B[1])),
+        ("setVaultMaxGasPrice 10 gwei",
+         selector("setVaultMaxGasPrice(uint256)") + word(VAULT_MAX_GAS_PRICE)),
     ]
     for label, data in config:
         est = int(rpc("eth_estimateGas",
@@ -388,6 +399,18 @@ def deploy():
               f"countLimit={words[1]} usedCount={words[2]} "
               f"weiBudget={words[3]} usedWei={words[4]} "
               f"remaining={remaining}")
+    registry_addr = "0x" + eth_call(sponsor, selector("registry()"))[-40:]
+    print(f"registry: {registry_addr}")
+    assert registry_addr.lower() == SPONSOR_REGISTRY.lower()
+    vault_cap = call_uint(SPONSOR_REGISTRY, "maxGasPriceOf(address)",
+                          word(sponsor))
+    print(f"SponsorRegistry maxGasPriceOf(sponsor): {vault_cap} wei "
+          f"= {vault_cap / 1e9} gwei")
+    assert vault_cap == VAULT_MAX_GAS_PRICE, \
+        "vault cap not set; 0x53 admission would reject this sponsor"
+    vault_locked = call_uint(SPONSOR_REGISTRY, "lockedBalanceOf(address)",
+                             word(sponsor))
+    print(f"SponsorRegistry lockedBalanceOf(sponsor): {fmt_pros(vault_locked)}")
     balance_after = int(rpc("eth_getBalance", [sender, "latest"]), 16)
     print(f"Account A balance before {fmt_pros(balance_before)} "
           f"after {fmt_pros(balance_after)} "
@@ -398,9 +421,12 @@ def deploy():
         "chainId": CHAIN_ID,
         "quotaSponsor": sponsor,
         "deployer": sender,
-        "constructorCaps": {"perCallGasCap": CTOR_ARGS[0],
-                            "maxFeePerGasCapWei": CTOR_ARGS[1],
-                            "maxValueWei": CTOR_ARGS[2]},
+        "sponsorRegistry": SPONSOR_REGISTRY,
+        "constructorCaps": {"perCallGasCap": CTOR_ARGS[1],
+                            "maxFeePerGasCapWei": CTOR_ARGS[2],
+                            "maxValueWei": CTOR_ARGS[3]},
+        "vaultMaxGasPriceWei": vault_cap,
+        "vaultLockedBalanceWei": str(vault_locked),
         "allowlist": [{"target": REFERENCE_APP,
                        "selector": "0x" + run_selector.hex(),
                        "signature": "run(uint256)"}],
@@ -408,13 +434,57 @@ def deploy():
         "deployerBalanceBeforeWei": str(balance_before),
         "deployerBalanceAfterWei": str(balance_after),
         "txGasPriceWei": tx_gas_price,
-        "sponsorRegistryTouched": False,
+        "sponsorRegistryTouched": True,
         "txs": txs,
     }
     out_path = os.path.join(repo, "deployment.json")
+    # Preserve the previous deployment as superseded history instead of
+    # silently overwriting it (the first deployment lacked vault wrappers,
+    # so the Event Treasury could not lock funds on it).
+    try:
+        with open(out_path) as fh:
+            previous = json.load(fh)
+        if previous.get("quotaSponsor", "").lower() != sponsor.lower():
+            record["supersededDeployment"] = previous
+    except (OSError, ValueError):
+        pass
     with open(out_path, "w") as fh:
         json.dump(record, fh, indent=2)
     print(f"wrote {out_path}")
+
+
+def dry_run():
+    """Offline plan: exact init code tail + config calldata, no keys, no RPC."""
+    repo = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    artifact = os.path.join(repo, "out", "QuotaSponsor.sol", "QuotaSponsor.json")
+    with open(artifact) as fh:
+        creation = json.load(fh)["bytecode"]["object"]
+    init_code = bytes.fromhex(creation[2:]) + b"".join(word(a) for a in CTOR_ARGS)
+    print(f"chainId: {CHAIN_ID}")
+    print(f"creation code: {(len(creation) - 2) // 2} bytes; "
+          f"init code with ctor args: {len(init_code)} bytes")
+    print(f"ctor args: registry={CTOR_ARGS[0]} perCallGasCap={CTOR_ARGS[1]} "
+          f"maxFeePerGasCap={CTOR_ARGS[2]} maxValue={CTOR_ARGS[3]}")
+    run_selector = selector("run(uint256)")
+    plan = [
+        ("setAllowlist ReferenceApp run(uint256)",
+         selector("setAllowlist(address,bytes4,bool)")
+         + word(REFERENCE_APP) + word(run_selector) + word(1)),
+        ("grantBudget A (20 calls / 0.02 PROS)",
+         selector("grantBudget(address,uint64,uint256)")
+         + word(ACCOUNT_A) + word(GRANT_A[0]) + word(GRANT_A[1])),
+        ("grantBudget B (5 calls / 0.01 PROS)",
+         selector("grantBudget(address,uint64,uint256)")
+         + word(ACCOUNT_B) + word(GRANT_B[0]) + word(GRANT_B[1])),
+        ("setVaultMaxGasPrice 10 gwei",
+         selector("setVaultMaxGasPrice(uint256)") + word(VAULT_MAX_GAS_PRICE)),
+    ]
+    print("config txs (account C stays unauthorized, never granted):")
+    for label, data in plan:
+        print(f"  {label}: 0x{data.hex()}")
+    print("then verify: registry() == SponsorRegistry, "
+          "maxGasPriceOf(sponsor) == 10000000000, allowlist, budgets A/B/C")
+    print("dry-run only: nothing sent, no key read")
 
 
 if __name__ == "__main__":
@@ -423,5 +493,7 @@ if __name__ == "__main__":
         preflight()
     elif mode == "deploy":
         deploy()
+    elif mode == "dry-run":
+        dry_run()
     else:
-        raise SystemExit(f"unknown mode {mode!r} (preflight|deploy)")
+        raise SystemExit(f"unknown mode {mode!r} (preflight|deploy|dry-run)")

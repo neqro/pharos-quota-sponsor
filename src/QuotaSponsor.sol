@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-import {ISponsor} from "./ISponsor.sol";
+import {ISponsor, ISponsorRegistry} from "./ISponsor.sol";
 
 /// @title QuotaSponsor — per-sender quota policy for Pharos native 0x53
 ///        sponsored transactions ("Build Gasless" Track 1).
@@ -56,6 +56,12 @@ contract QuotaSponsor is ISponsor {
     ///         declined as malformed rather than evaluated.
     uint256 public constant EXPECTED_CHAIN_ID = 688689;
 
+    /// @notice SponsorRegistry vault holding this sponsor's locked PROS.
+    ///         Immutable (bytecode, not storage), so it adds no slot to the
+    ///         willPay read/write set and does not change the accounts
+    ///         storage layout.
+    ISponsorRegistry public immutable registry;
+
     address public owner;
     bool public paused;
 
@@ -92,15 +98,83 @@ contract QuotaSponsor is ISponsor {
     event CapsSet(uint256 perCallGasCap, uint256 maxFeePerGasCap, uint256 maxValue);
     event PausedSet(bool paused);
     event OwnershipTransferred(address indexed from, address indexed to);
+    event VaultMaxGasPriceSet(uint256 priceWei);
+    event VaultFunded(uint256 amountWei);
+    event VaultWithdrawRequested(uint256 amountWei);
+    event VaultClaimed(uint256 amountWei);
 
     modifier onlyOwner() {
         require(msg.sender == owner, "not owner");
         _;
     }
 
-    constructor(uint256 _perCallGasCap, uint256 _maxFeePerGasCap, uint256 _maxValue) {
+    constructor(
+        address _registry,
+        uint256 _perCallGasCap,
+        uint256 _maxFeePerGasCap,
+        uint256 _maxValue
+    ) {
+        require(_registry != address(0), "zero registry");
+        registry = ISponsorRegistry(_registry);
         owner = msg.sender;
         _setCaps(_perCallGasCap, _maxFeePerGasCap, _maxValue);
+    }
+
+    /// @notice Accept PROS paid back by SponsorRegistry.claim() (and any
+    ///         other plain transfer). Without this the vault exit could
+    ///         never complete: the registry pays msg.sender, i.e. this
+    ///         contract.
+    receive() external payable {}
+
+    // ---------------- SponsorRegistry vault wrappers ----------------
+    // The registry keys every vault by msg.sender, so only this contract
+    // can set its own gas-price cap or exit its own vault. These wrappers
+    // follow QuotaGuardSponsorTemplate naming/semantics; all state-changing
+    // ones are owner-only. None of them is reachable from willPay, so the
+    // deterministic, no-external-call property of the 0x53 hook is intact.
+
+    /// @notice Set the vault gas-price cap before locking funds. Raising it
+    ///         also raises the registry water level. Until this is called,
+    ///         registry.maxGasPriceOf(this) is 0 and no 0x53 transaction
+    ///         naming this sponsor passes node admission.
+    function setVaultMaxGasPrice(uint256 priceWei) external onlyOwner {
+        registry.setMaxGasPrice(priceWei);
+        emit VaultMaxGasPriceSet(priceWei);
+    }
+
+    /// @notice Fund this sponsor's vault with the PROS sent along.
+    function fundAndLock() external payable onlyOwner {
+        registry.lockFor{value: msg.value}(address(this));
+        emit VaultFunded(msg.value);
+    }
+
+    /// @notice PROS currently locked for this sponsor in the registry.
+    function lockedBalance() external view returns (uint256) {
+        return registry.lockedBalanceOf(address(this));
+    }
+
+    /// @notice Request vault exit. The registry requires the amount to
+    ///         equal the full locked balance (all-or-nothing), so this
+    ///         always withdraws everything; sponsorship stops while the
+    ///         exit is pending, and claim() collects after the registry's
+    ///         withdraw delay.
+    function withdraw() external onlyOwner {
+        uint256 amount = registry.lockedBalanceOf(address(this));
+        registry.withdraw(amount);
+        emit VaultWithdrawRequested(amount);
+    }
+
+    /// @notice Collect a matured vault exit and sweep the proceeds (plus
+    ///         any stray balance this contract holds) back to the owner,
+    ///         so locked Event Treasury PROS is always recoverable.
+    function claim() external onlyOwner {
+        registry.claim();
+        uint256 amount = address(this).balance;
+        emit VaultClaimed(amount);
+        if (amount > 0) {
+            (bool sent, ) = owner.call{value: amount}("");
+            require(sent, "sweep to owner failed");
+        }
     }
 
     // ---------------- admin (owner) ----------------
