@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuotaSponsor — Pharos Build Gasless (Track 1)</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#17202a}
+code{background:#eef2f5;padding:.1em .35em;border-radius:4px;word-break:break-all}
+table{border-collapse:collapse;width:100%;font-size:.85rem;margin:1rem 0}
+th,td{border:1px solid #d5dde3;padding:.35rem .5rem;text-align:left;vertical-align:top}
+th{background:#eef2f5} .cards{display:flex;gap:1rem;flex-wrap:wrap}
+.card{border:1px solid #d5dde3;border-radius:8px;padding:1rem;min-width:220px;flex:1}
+.card b{font-size:1.3rem;display:block} .muted{color:#5b6b78;font-size:.9rem}
+a{color:#0b5cad} h2{margin-top:2rem}
+</style></head><body>
+<h1>QuotaSponsor — per-sender quota policy for Pharos native sponsored txs</h1>
+<p>Track 1 (custom <code>willPay</code> policy contract) entry for the Pharos
+<b>Build Gasless</b> challenge, Atlantic testnet (chainId 688689).
+Deterministic sponsorship policy: identity binds to the real sender
+(<code>ctx.sender == msg.sender</code>, <code>payerData</code> never trusted),
+target/selector allowlist, value/gas/fee caps, per-sender count + wei budgets
+reserving the worst case <code>gasLimit * maxFeePerGas</code> up front,
+reason-coded declines previewable via <code>checkPayment</code>, and
+per-sender storage slots only (no shared counter to serialize on).</p>
+<p>Sponsor: <code>0xe2931f39a866da63da7358cc558691b4d91ab100</code><br>
+Registry: <code>0x6971878d08a820dcd2ac83a879752788ade4f6c5</code> ·
+Allowlisted target: ReferenceApp <code>0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983</code>
+<code>run(uint256)</code></p>
+<div class="cards">
+<div class="card">Locked in vault<b id="locked">204.999252636 PROS</b><span class="muted">205 PROS locked 2026-12-15, lock tx <a href="https://atlantic.pharosscan.xyz/tx/0x6453cb62a8afaface1a963e0fb280f64ed4299315aceff597ecc6cb21ead2ad8">0x6453cb62…</a> block 34725652</span></div>
+<div class="card">Vault max gas price<b id="cap">10 gwei</b><span class="muted">SponsorRegistry.maxGasPriceOf</span></div>
+<div class="card">A budget remaining<b id="budgetA">0.012395 PROS</b><span class="muted" id="countA">11/20 tx used</span></div>
+<div class="card">B budget remaining<b id="budgetB">0 PROS</b><span class="muted" id="countB">3/5 tx used (wei budget exhausted)</span></div>
+</div>
+<p class="muted" id="livestat">Showing last-known values (2026-12-15 proof sequence); attempting live Atlantic RPC read…</p>
+<h2>Proof sequence vs the funded sponsor (2026-12-15)</h2>
+<p>28 transactions: every decline class, 13 sponsored executions with varied
+gasLimit/maxFeePerGas interleaved with declines, B driven to exact wei-budget
+exhaustion. Locked balance falls by exactly the sponsored gas settled and
+never moves on a decline. Full analysis, threat model and reproduce commands:
+<a href="https://github.com/neqro/pharos-quota-sponsor/blob/main/SUBMISSION_PROOF.md">SUBMISSION_PROOF.md</a> ·
+<a href="https://github.com/neqro/pharos-quota-sponsor">repository</a></p>
+<table><thead><tr><th>#</th><th>Sender</th><th>Case</th><th>gasLimit / maxFee</th>
+<th>Preview</th><th>Outcome</th><th>Tx</th><th>Block</th><th>Budget PROS →</th><th>Locked PROS →</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>C</td><td>c-spoof-payerdata</td><td>150,000 / 10 gwei</td><td>UNAUTHORIZED</td><td>reverted · declined, sender paid</td><td><a href="https://atlantic.pharosscan.xyz/tx/0x3afb7129684337223f836524774870ee09dcd3560fdbb381930e19b8b0386ce8">0x3afb7129…</a></td><td>34730529</td><td>0.0 → 0.0</td><td>205.0 → 205.0</td></tr>
+<tr><td>2</td><td>A</td><td>a-value-tamper</td><td>150,000 / 10 gwei</td><td>VALUE_TOO_HIGH</td><td>reverted · declined, sender paid</td><td><a href="https://atlantic.pharosscan.xyz/tx/0x3a75547444b0dfe63b34a02bc2ee9fc9e91262f7b80d11bc5189c9a2227acb4f">0x3a755474…</a></td><td>34730543</td><td>0.02 → 0.02</td><td>205.0 → 205.0</td></tr>
+<tr><td>3</td><td>A</td><td>a-bad-selector</td><td>150,000 / 10 gwei</td><td>NOT_ALLOWLISTED</td><td>reverted · declined, sender paid</td><td><a href="https://atlantic.pharosscan.xyz/tx/0xa6e5a127aa5b8e803d4928736169b35587bc94804e0e153584332d3bcc9b01e3">0xa6e5a127…</a></td><td>34730556</td><td>0.02 → 0.02</td><td>205.0 → 205.0</td></tr>
+<tr><td>4</td><td>A</td><td>a-fee-cap</td><td>150,000 / 11 gwei</td><td>FEE_CAP_EXCEEDED</td><td>rejected pre-inclusion</td><td>0x440edef9…</td><td>—</td><td>0.02 → 0.02</td><td>205.0 → 205.0</td></tr>
+<tr><td>5</td><td>B</td><td>b-gas-cap</td><td>500,001 / 10 gwei</td><td>GAS_CAP_EXCEEDED</td><td>reverted · declined, sender paid</td><td><a href="https://atlantic.pharosscan.xyz/tx/0x70345603b1d04a067fe2ba7ed9b3173d95047461cb6c81954904b6653a79632d">0x70345603…</a></td><td>34730570</td><td>0.01 → 0.01</td><td>205.0 → 205.0</td></tr>
+<tr><td>6</td><td>B</td><td>b-control</td><td>60,000 / 10 gwei</td><td>OK</td><td>reverted · declined, sender paid</td><td><a href="https://atlantic.pharosscan.xyz/tx/0x0332a94570fe4d23a2287961e797b9197668efa8525427eb145f0dda9d85835d">0x0332a945…</a></td><td>34730581</td><td>0.01 → 0.01</td><td>205.0 → 205.0</td></tr>
+<tr><td>7</td><td>A</td><td>a-approved-revert</td><td>150,000 / 10 gwei</td><td>OK</td><td>reverted · sponsored</td><td><a href="https://atlantic.pharosscan.xyz/tx/0x29cbbd673d6654de71cfad8c04ba2d211227b6daad980f290ae386dab08f3bed">0x29cbbd67…</a></td><td>34730592</td><td>0.02 → 0.0185</td><td>205.0 → 204.999931988</td></tr>
+<tr><td>8</td><td>A</td><td>a-direct-willpay-foreign</td><td>60,000 / 10 gwei</td><td>OK</td><td>success</td><td><a href="https://atlantic.pharosscan.xyz/tx/0xbd9f542ff6499ca5b45f775b35d9f66f4a08f3a6dc552144aab0599b47c6fe9b">0xbd9f542f…</a></td><td>34730608</td><td>0.0185 → 0.0185</td><td>204.999931988 → 204.999931988</td></tr>
+<tr><td>9</td><td>B</td><td>b-exhaust-1</td><td>470,000 / 10 gwei</td><td>OK</td><td>success · sponsored</td><td><a href="https://atlantic.pharosscan.xyz/tx/0xe6fdb57fe347bbb2b88e43f1eec5d305dcd1832c0e7d5f062c3639582fc1dbd5">0xe6fdb57f…</a></td><td>34730621</td><td>0.01 → 0.0053</td><td>204.999931988 → 204.999863943</td></tr>
+<tr><td>10</td><td>B</td><td>b-exhaust-2</td><td>470,000 / 10 gwei</td><td>OK</td><td>success · sponsored</td><td><a href="https://atlantic.pharosscan.xyz/tx/0x63b66537957bb2f28d709c34173610c9ef2f278f5bfa5815577a94616619600c">0x63b66537…</a></td><td>34730634</td><td>0.0053 → 0.0006</td><td>204.999863943 → 204.999812998</td></tr>
+<tr><td>11</td><td>B</td><td>b-exhausted-decline</td><td>60,000 / 10 gwei</td><td>OK</td><td>success · sponsored</td><td><a href="https://atlantic.pharosscan.xyz/tx/0xd47eefc40f129a94cad1a62bdb5ce3a2dbfd28266af210cf0b66d9251b533543">0xd47eefc4…</a></td><td>34730646</td><td>0.0006 → 0.0</td><td>204.999812998 → 204.999762053</td></tr>
+<tr><td>12</td><td>B</td><td>b-exhausted-decline</td><td>150,000 / 10 gwei</td><td>QUOTA_EXHAUSTED</td><td>reverted · declined, sender paid</td><td><a href="https://atlantic.pharosscan.xyz/tx/0xcfe3f2b4b4bddb6e9445040c469cbe921b585382917486d6b3aacd5233525874">0xcfe3f2b4…</a></td><td>34730738</td><td>0.0 → 0.0</td><td>204.999762053 → 204.999762053</td></tr>
+<tr><td>13</td><td>A</td><td>a-clean-150k-10gwei</td><td>150,000 / 10 gwei</td><td>OK</td><td>success · sponsored</td><td><a href="https://atlantic.pharosscan.xyz/tx/0x6433e9024b44aa847f4aabbf5d1f7336726d08480fa133b740327f690e3b36d1">0x6433e902…</a></td><td>34730751</td><td>0.0185 → 0.017</td><td>204.999762053 → 204.999711108</td></tr>
+<tr><td>14</td><td>C</td><td>c-spoof-claims-b</td><td>150,000 / 10 gwei</td><td>UNAUTHORIZED</td><td>reverted · declined, sender paid</td><td><a href="https://atlantic.pharosscan.xyz/tx/0x68c32f71579cce995cea83e0fc4b5eb6d4fb062997432325f6f94be2686af7f1">0x68c32f71…</a></td><td>34730764</td><td>0.0 → 0.0</td><td>204.999711108 → 204.999711108</td></tr>
+<tr><td>15</td><td>A</td><td>a-clean-80k-2gwei</td><td>80,000 / 2 gwei</td><td>OK</td><td>success · sponsored</td><td><a href="https://atlantic.pharosscan.xyz/tx/0x945a72a4ef1b6ec609ea01e162cb651b5a2cede898c1359fd2c89594690e0c88">0x945a72a4…</a></td><td>34730777</td><td>0.017 → 0.01684</td><td>204.999711108 → 204.999660163</td></tr>
+<tr><td>16</td><td>B</td><td>b-value-tamper</td><td>150,000 / 10 gwei</td><td>VALUE_TOO_HIGH</td><td>reverted · declined, sender paid</td><td><a href="https://atlantic.pharosscan.xyz/tx/0x8783c638682db0274228713455b73ebb6e0bd9b54563c9065f17f4b0f0936dec">0x8783c638…</a></td><td>34730788</td><td>0.0 → 0.0</td><td>204.999660163 → 204.999660163</td></tr>
+<tr><td>17</td><td>A</td><td>a-clean-100k-5gwei</td><td>100,000 / 5 gwei</td><td>OK</td><td>success · sponsored</td><td><a href="https://atlantic.pharosscan.xyz/tx/0x2a7e53553665b145335a4f40a173f6005e0ef689ce426347fd224ae4f35d41cd">0x2a7e5355…</a></td><td>34730799</td><td>0.01684 → 0.01634</td><td>204.999660163 → 204.999609218</td></tr>
+<tr><td>18</td><td>A</td><td>a-bad-target</td><td>150,000 / 10 gwei</td><td>NOT_ALLOWLISTED</td><td>reverted · declined, sender paid</td><td><a href="https://atlantic.pharosscan.xyz/tx/0x3ae15de4a32c2820f890060e530ac8dedb67623a8e02a90c8793e3dbce607e22">0x3ae15de4…</a></td><td>34730810</td><td>0.01634 → 0.01634</td><td>204.999609218 → 204.999609218</td></tr>
+<tr><td>19</td><td>A</td><td>a-clean-500k-1gwei</td><td>500,000 / 1 gwei</td><td>OK</td><td>success · sponsored</td><td><a href="https://atlantic.pharosscan.xyz/tx/0xea5ad116e5a981edea49862eab2c637e86b1669eaa8f5bfb4869468f7aeebd5e">0xea5ad116…</a></td><td>34730823</td><td>0.01634 → 0.01584</td><td>204.999609218 → 204.999558273</td></tr>
+<tr><td>20</td><td>C</td><td>c-clean-unauthorized</td><td>150,000 / 10 gwei</td><td>UNAUTHORIZED</td><td>reverted · declined, sender paid</td><td><a href="https://atlantic.pharosscan.xyz/tx/0xcd234fdfe5a6bde2059771dc546cf6195edcc14b5ef75afc6b4b1ae837f623a3">0xcd234fdf…</a></td><td>34730838</td><td>0.0 → 0.0</td><td>204.999558273 → 204.999558273</td></tr>
+<tr><td>21</td><td>A</td><td>a-clean-200k-3gwei</td><td>200,000 / 3 gwei</td><td>OK</td><td>success · sponsored</td><td><a href="https://atlantic.pharosscan.xyz/tx/0x90abc25d214991915965d2f1787f4e4dbedf66a0c0bcec59bf0ba52c9f8497ef">0x90abc25d…</a></td><td>34730849</td><td>0.01584 → 0.01524</td><td>204.999558273 → 204.999507328</td></tr>
+<tr><td>22</td><td>A</td><td>a-gas-cap-1gwei</td><td>500,001 / 1 gwei</td><td>GAS_CAP_EXCEEDED</td><td>reverted · declined, sender paid</td><td><a href="https://atlantic.pharosscan.xyz/tx/0xf81e1e701ac4ca220e7a13b5c1f51baf3cf6e332363be30ca640312d2c470b16">0xf81e1e70…</a></td><td>34730861</td><td>0.01524 → 0.01524</td><td>204.999507328 → 204.999507328</td></tr>
+<tr><td>23</td><td>A</td><td>a-approved-revert-2</td><td>100,000 / 5 gwei</td><td>OK</td><td>reverted · sponsored</td><td><a href="https://atlantic.pharosscan.xyz/tx/0x22c6e00ac8c6671e565599395bdebed6295366ae39b563b6e2d4c28404cd931c">0x22c6e00a…</a></td><td>34730875</td><td>0.01524 → 0.01474</td><td>204.999507328 → 204.999456416</td></tr>
+<tr><td>24</td><td>B</td><td>b-fee-cap</td><td>150,000 / 11 gwei</td><td>FEE_CAP_EXCEEDED</td><td>rejected pre-inclusion</td><td>0x8b58c53f…</td><td>—</td><td>0.0 → 0.0</td><td>204.999456416 → 204.999456416</td></tr>
+<tr><td>25</td><td>A</td><td>a-clean-80k-10gwei</td><td>80,000 / 10 gwei</td><td>OK</td><td>success · sponsored</td><td><a href="https://atlantic.pharosscan.xyz/tx/0x62ebce53a1dadca00c99ea99ba9c0963d90440d11897c96e76b25090131f4bde">0x62ebce53…</a></td><td>34730898</td><td>0.01474 → 0.01394</td><td>204.999456416 → 204.999405471</td></tr>
+<tr><td>26</td><td>A</td><td>a-clean-75k-7gwei</td><td>75,000 / 7 gwei</td><td>OK</td><td>success · sponsored</td><td><a href="https://atlantic.pharosscan.xyz/tx/0xe78429308c5585ce1342456c86a73f775e21bd3ff8fc9275e7919e257366c856">0xe7842930…</a></td><td>34730911</td><td>0.01394 → 0.013415</td><td>204.999405471 → 204.999354526</td></tr>
+<tr><td>27</td><td>A</td><td>a-clean-120k-4gwei</td><td>120,000 / 4 gwei</td><td>OK</td><td>success · sponsored</td><td><a href="https://atlantic.pharosscan.xyz/tx/0xf76e563c089431d144f3c17e38d0dfa43a4350f2d1c5e630776a036498f6d3a8">0xf76e563c…</a></td><td>34730922</td><td>0.013415 → 0.012935</td><td>204.999354526 → 204.999303581</td></tr>
+<tr><td>28</td><td>A</td><td>a-clean-90k-6gwei</td><td>90,000 / 6 gwei</td><td>OK</td><td>success · sponsored</td><td><a href="https://atlantic.pharosscan.xyz/tx/0xa12db1d53f03dedd6f072cb6df16450b4688ba86d6f9d125146b4dcbc8206aa9">0xa12db1d5…</a></td><td>34730934</td><td>0.012935 → 0.012395</td><td>204.999303581 → 204.999252636</td></tr>
+</tbody></table>
+<h2>Vault lifecycle</h2>
+<p>Lock 205 PROS (done) → judging (vault stays locked; only actual sponsored
+gas settles out) → owner <code>withdraw()</code> full-balance exit → registry
+withdraw delay → <code>claim()</code> sweeps to owner → remaining PROS
+returned to Event Treasury <code>0xAD03fE9B8b61a5b8a840F092E993370e214cEC6B</code>.</p>
+<p class="muted">Unit tests: 30/30 Foundry. Kata boundaries vs ChallengeSponsor:
+both allPassed (2026-12-14). C account is unauthorized (zero quota) throughout.</p>
+<script>
+const RPC='https://atlantic.dplabs-internal.com';
+const SPONSOR='0xe2931f39a866da63da7358cc558691b4d91ab100';
+const REGISTRY='0x6971878d08a820dcd2ac83a879752788ade4f6c5';
+const A='0x5e1c12e438046faf25e732aef2d21556121e7323', B='0x6e1ce86c1e0f34494a6978b18a8d1fd4fd97e5a3';
+// selectors: lockedBalanceOf(address) maxGasPriceOf(address) remainingBudgetWei(address) accounts(address)
+const SEL={locked:'0x59355736',cap:'0xf96f3820',remaining:'0x41c354d9',accounts:'0x5e5c06e2'};
+function pad(a){return a.slice(2).toLowerCase().padStart(64,'0')}
+async function call(to,data){
+  const r=await fetch(RPC,{method:'POST',headers:{'content-type':'application/json'},
+    body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_call',params:[{to,data},'latest']})});
+  const j=await r.json(); if(j.error) throw new Error(j.error.message); return j.result;
+}
+const wei2pros=h=>{const v=BigInt(h);const s=(Number(v/10n**12n)/1e6).toString();return s+' PROS'};
+(async()=>{
+  try{
+    const [locked,cap,remA,remB,acctA,acctB]=await Promise.all([
+      call(REGISTRY,SEL.locked+pad(SPONSOR)), call(REGISTRY,SEL.cap+pad(SPONSOR)),
+      call(SPONSOR,SEL.remaining+pad(A)), call(SPONSOR,SEL.remaining+pad(B)),
+      call(SPONSOR,SEL.accounts+pad(A)), call(SPONSOR,SEL.accounts+pad(B))]);
+    document.getElementById('locked').textContent=wei2pros(locked);
+    document.getElementById('cap').textContent=(Number(BigInt(cap))/1e9)+' gwei';
+    document.getElementById('budgetA').textContent=wei2pros(remA);
+    document.getElementById('budgetB').textContent=wei2pros(remB);
+    const used=h=>Number(BigInt('0x'+h.slice(2+64*2,2+64*3)));
+    const limit=h=>Number(BigInt('0x'+h.slice(2+64,2+64*2)));
+    document.getElementById('countA').textContent=used(acctA)+'/'+limit(acctA)+' tx used';
+    document.getElementById('countB').textContent=used(acctB)+'/'+limit(acctB)+' tx used';
+    document.getElementById('livestat').textContent='Live values read from Atlantic RPC just now.';
+  }catch(e){
+    document.getElementById('livestat').textContent='Live RPC unreachable from your browser; showing last-known values from the 2026-12-15 proof sequence.';
+  }
+})();
+</script></body></html>

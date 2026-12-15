@@ -176,5 +176,4896 @@
       "attributionRuleNote": "Attributed via tx type (0x53), receipt gasUsed * effectiveGasPrice, sender balance delta, and per-tx Payer logs (independent of shared Vault noise).",
       "label": "02-revert-and-ledger-forensics/aDirectWillPayStep"
     }
-  ]
+  ],
+  "ownSponsor": {
+    "sponsor": "0xe2931f39a866da63da7358cc558691b4d91ab100",
+    "registry": "0x6971878d08a820dcd2ac83a879752788ade4f6c5",
+    "lockTx": "0x6453cb62a8afaface1a963e0fb280f64ed4299315aceff597ecc6cb21ead2ad8",
+    "lockedBeforePros": "205.0",
+    "lockedAfterPros": "204.999252636",
+    "phase1": {
+      "generatedAt": "2026-12-15T20:59:10.107Z",
+      "chainId": 688689,
+      "broadcast": true,
+      "sponsor": "0xe2931f39a866da63da7358cc558691b4d91ab100",
+      "registry": "0x6971878d08a820dcd2ac83a879752788ade4f6c5",
+      "referenceApp": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+      "initial": {
+        "blockNumber": "34730524",
+        "accounts": {
+          "A": {
+            "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+            "balanceWei": "2065423000000000",
+            "balancePros": "0.002065423",
+            "nonce": 42,
+            "authorized": true,
+            "countLimit": 20,
+            "usedCount": 0,
+            "weiBudgetWei": "20000000000000000",
+            "usedWeiWei": "0",
+            "remainingWei": "20000000000000000",
+            "remainingPros": "0.02"
+          },
+          "B": {
+            "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+            "balanceWei": "19979000000000000",
+            "balancePros": "0.019979",
+            "nonce": 2,
+            "authorized": true,
+            "countLimit": 5,
+            "usedCount": 0,
+            "weiBudgetWei": "10000000000000000",
+            "usedWeiWei": "0",
+            "remainingWei": "10000000000000000",
+            "remainingPros": "0.01"
+          },
+          "C": {
+            "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+            "balanceWei": "19949880000000000",
+            "balancePros": "0.01994988",
+            "nonce": 2,
+            "authorized": false,
+            "countLimit": 0,
+            "usedCount": 0,
+            "weiBudgetWei": "0",
+            "usedWeiWei": "0",
+            "remainingWei": "0",
+            "remainingPros": "0.0"
+          }
+        },
+        "lockedWei": "205000000000000000000",
+        "lockedPros": "205.0",
+        "vaultMaxGasPriceWei": "10000000000"
+      },
+      "cases": [
+        {
+          "label": "c-spoof-payerdata",
+          "setup": "C (unauthorized) sends run(1), payerData encodes A as claimed identity",
+          "sender": "C",
+          "senderAddress": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+          "kind": "sponsored-0x53",
+          "expect": {
+            "previewOk": false,
+            "reason": "UNAUTHORIZED",
+            "status": 0,
+            "sponsored": false
+          },
+          "preview": {
+            "ok": false,
+            "reason": 8,
+            "reasonName": "UNAUTHORIZED"
+          },
+          "gasLimit": "150000",
+          "maxFeePerGasWei": "10000000000",
+          "valueWei": "0",
+          "snapshotBefore": {
+            "blockNumber": "34730527",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "2065423000000000",
+                "balancePros": "0.002065423",
+                "nonce": 42,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 0,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "0",
+                "remainingWei": "20000000000000000",
+                "remainingPros": "0.02"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19979000000000000",
+                "balancePros": "0.019979",
+                "nonce": 2,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 0,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "0",
+                "remainingWei": "10000000000000000",
+                "remainingPros": "0.01"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19949880000000000",
+                "balancePros": "0.01994988",
+                "nonce": 2,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "205000000000000000000",
+            "lockedPros": "205.0",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "broadcastHash": "0x3afb7129684337223f836524774870ee09dcd3560fdbb381930e19b8b0386ce8",
+          "txHash": "0x3afb7129684337223f836524774870ee09dcd3560fdbb381930e19b8b0386ce8",
+          "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0x3afb7129684337223f836524774870ee09dcd3560fdbb381930e19b8b0386ce8",
+          "snapshotAfter": {
+            "blockNumber": "34730531",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "2065423000000000",
+                "balancePros": "0.002065423",
+                "nonce": 42,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 0,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "0",
+                "remainingWei": "20000000000000000",
+                "remainingPros": "0.02"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19979000000000000",
+                "balancePros": "0.019979",
+                "nonce": 2,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 0,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "0",
+                "remainingWei": "10000000000000000",
+                "remainingPros": "0.01"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19912663000000000",
+                "balancePros": "0.019912663",
+                "nonce": 3,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "205000000000000000000",
+            "lockedPros": "205.0",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "outcome": "included",
+          "receipt": {
+            "blockNumber": "34730529",
+            "transactionIndex": 0,
+            "type": "0x53",
+            "status": 0,
+            "gasUsed": "37217",
+            "effectiveGasPriceWei": "1000000000",
+            "effectiveGasPriceGwei": "1.0",
+            "actualFeeWei": "37217000000000",
+            "actualFeePros": "0.000037217",
+            "payer": "0xe2931f39a866da63da7358cc558691b4d91ab100",
+            "senderDeltaWei": "-37217000000000",
+            "senderDeltaPros": "-0.000037217",
+            "sponsoredLogs": []
+          }
+        },
+        {
+          "label": "a-value-tamper",
+          "setup": "A sends run(1) with call value 1 wei (value cap 0)",
+          "sender": "A",
+          "senderAddress": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+          "kind": "sponsored-0x53",
+          "expect": {
+            "previewOk": false,
+            "reason": "VALUE_TOO_HIGH",
+            "status": 0,
+            "sponsored": false
+          },
+          "preview": {
+            "ok": false,
+            "reason": 3,
+            "reasonName": "VALUE_TOO_HIGH"
+          },
+          "gasLimit": "150000",
+          "maxFeePerGasWei": "10000000000",
+          "valueWei": "1",
+          "snapshotBefore": {
+            "blockNumber": "34730537",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "2065423000000000",
+                "balancePros": "0.002065423",
+                "nonce": 42,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 0,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "0",
+                "remainingWei": "20000000000000000",
+                "remainingPros": "0.02"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19979000000000000",
+                "balancePros": "0.019979",
+                "nonce": 2,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 0,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "0",
+                "remainingWei": "10000000000000000",
+                "remainingPros": "0.01"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19912663000000000",
+                "balancePros": "0.019912663",
+                "nonce": 3,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "205000000000000000000",
+            "lockedPros": "205.0",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "broadcastHash": "0x3a75547444b0dfe63b34a02bc2ee9fc9e91262f7b80d11bc5189c9a2227acb4f",
+          "txHash": "0x3a75547444b0dfe63b34a02bc2ee9fc9e91262f7b80d11bc5189c9a2227acb4f",
+          "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0x3a75547444b0dfe63b34a02bc2ee9fc9e91262f7b80d11bc5189c9a2227acb4f",
+          "snapshotAfter": {
+            "blockNumber": "34730545",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "2035570000000000",
+                "balancePros": "0.00203557",
+                "nonce": 43,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 0,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "0",
+                "remainingWei": "20000000000000000",
+                "remainingPros": "0.02"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19979000000000000",
+                "balancePros": "0.019979",
+                "nonce": 2,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 0,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "0",
+                "remainingWei": "10000000000000000",
+                "remainingPros": "0.01"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19912663000000000",
+                "balancePros": "0.019912663",
+                "nonce": 3,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "205000000000000000000",
+            "lockedPros": "205.0",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "outcome": "included",
+          "receipt": {
+            "blockNumber": "34730543",
+            "transactionIndex": 0,
+            "type": "0x53",
+            "status": 0,
+            "gasUsed": "29853",
+            "effectiveGasPriceWei": "1000000000",
+            "effectiveGasPriceGwei": "1.0",
+            "actualFeeWei": "29853000000000",
+            "actualFeePros": "0.000029853",
+            "payer": "0xe2931f39a866da63da7358cc558691b4d91ab100",
+            "senderDeltaWei": "-29853000000000",
+            "senderDeltaPros": "-0.000029853",
+            "sponsoredLogs": []
+          }
+        },
+        {
+          "label": "a-bad-selector",
+          "setup": "A sends non-allowlisted selector 0xdeadbeef to ReferenceApp",
+          "sender": "A",
+          "senderAddress": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+          "kind": "sponsored-0x53",
+          "expect": {
+            "previewOk": false,
+            "reason": "NOT_ALLOWLISTED",
+            "status": 0,
+            "sponsored": false
+          },
+          "preview": {
+            "ok": false,
+            "reason": 2,
+            "reasonName": "NOT_ALLOWLISTED"
+          },
+          "gasLimit": "150000",
+          "maxFeePerGasWei": "10000000000",
+          "valueWei": "0",
+          "snapshotBefore": {
+            "blockNumber": "34730550",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "2035570000000000",
+                "balancePros": "0.00203557",
+                "nonce": 43,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 0,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "0",
+                "remainingWei": "20000000000000000",
+                "remainingPros": "0.02"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19979000000000000",
+                "balancePros": "0.019979",
+                "nonce": 2,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 0,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "0",
+                "remainingWei": "10000000000000000",
+                "remainingPros": "0.01"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19912663000000000",
+                "balancePros": "0.019912663",
+                "nonce": 3,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "205000000000000000000",
+            "lockedPros": "205.0",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "broadcastHash": "0xa6e5a127aa5b8e803d4928736169b35587bc94804e0e153584332d3bcc9b01e3",
+          "txHash": "0xa6e5a127aa5b8e803d4928736169b35587bc94804e0e153584332d3bcc9b01e3",
+          "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0xa6e5a127aa5b8e803d4928736169b35587bc94804e0e153584332d3bcc9b01e3",
+          "snapshotAfter": {
+            "blockNumber": "34730558",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "2007992000000000",
+                "balancePros": "0.002007992",
+                "nonce": 44,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 0,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "0",
+                "remainingWei": "20000000000000000",
+                "remainingPros": "0.02"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19979000000000000",
+                "balancePros": "0.019979",
+                "nonce": 2,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 0,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "0",
+                "remainingWei": "10000000000000000",
+                "remainingPros": "0.01"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19912663000000000",
+                "balancePros": "0.019912663",
+                "nonce": 3,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "205000000000000000000",
+            "lockedPros": "205.0",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "outcome": "included",
+          "receipt": {
+            "blockNumber": "34730556",
+            "transactionIndex": 0,
+            "type": "0x53",
+            "status": 0,
+            "gasUsed": "27578",
+            "effectiveGasPriceWei": "1000000000",
+            "effectiveGasPriceGwei": "1.0",
+            "actualFeeWei": "27578000000000",
+            "actualFeePros": "0.000027578",
+            "payer": "0xe2931f39a866da63da7358cc558691b4d91ab100",
+            "senderDeltaWei": "-27578000000000",
+            "senderDeltaPros": "-0.000027578",
+            "sponsoredLogs": []
+          }
+        },
+        {
+          "label": "a-fee-cap",
+          "setup": "A sends run(1) with maxFeePerGas 11 gwei (internal + vault cap 10 gwei)",
+          "sender": "A",
+          "senderAddress": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+          "kind": "sponsored-0x53",
+          "expect": {
+            "previewOk": false,
+            "reason": "FEE_CAP_EXCEEDED",
+            "status": 0,
+            "sponsored": false,
+            "allowPreInclusionRejection": true
+          },
+          "preview": {
+            "ok": false,
+            "reason": 5,
+            "reasonName": "FEE_CAP_EXCEEDED"
+          },
+          "gasLimit": "150000",
+          "maxFeePerGasWei": "11000000000",
+          "valueWei": "0",
+          "snapshotBefore": {
+            "blockNumber": "34730563",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "2007992000000000",
+                "balancePros": "0.002007992",
+                "nonce": 44,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 0,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "0",
+                "remainingWei": "20000000000000000",
+                "remainingPros": "0.02"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19979000000000000",
+                "balancePros": "0.019979",
+                "nonce": 2,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 0,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "0",
+                "remainingWei": "10000000000000000",
+                "remainingPros": "0.01"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19912663000000000",
+                "balancePros": "0.019912663",
+                "nonce": 3,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "205000000000000000000",
+            "lockedPros": "205.0",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "outcome": "rejected",
+          "rpcError": "errcode: 165, errmsg: TX_SPONSOR_GASPRICE_TOO_HIGH",
+          "txHash": "0x440edef99f447a71ebd78cb92284ec5939cbdafc0b9a6130c27c0d0f424e94d4",
+          "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0x440edef99f447a71ebd78cb92284ec5939cbdafc0b9a6130c27c0d0f424e94d4",
+          "snapshotAfter": {
+            "blockNumber": "34730567",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "2007992000000000",
+                "balancePros": "0.002007992",
+                "nonce": 44,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 0,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "0",
+                "remainingWei": "20000000000000000",
+                "remainingPros": "0.02"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19979000000000000",
+                "balancePros": "0.019979",
+                "nonce": 2,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 0,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "0",
+                "remainingWei": "10000000000000000",
+                "remainingPros": "0.01"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19912663000000000",
+                "balancePros": "0.019912663",
+                "nonce": 3,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "205000000000000000000",
+            "lockedPros": "205.0",
+            "vaultMaxGasPriceWei": "10000000000"
+          }
+        },
+        {
+          "label": "b-gas-cap",
+          "setup": "B sends run(1) with gasLimit 500001 (per-call cap 500000)",
+          "sender": "B",
+          "senderAddress": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+          "kind": "sponsored-0x53",
+          "expect": {
+            "previewOk": false,
+            "reason": "GAS_CAP_EXCEEDED",
+            "status": 0,
+            "sponsored": false
+          },
+          "preview": {
+            "ok": false,
+            "reason": 4,
+            "reasonName": "GAS_CAP_EXCEEDED"
+          },
+          "gasLimit": "500001",
+          "maxFeePerGasWei": "10000000000",
+          "valueWei": "0",
+          "snapshotBefore": {
+            "blockNumber": "34730568",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "2007992000000000",
+                "balancePros": "0.002007992",
+                "nonce": 44,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 0,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "0",
+                "remainingWei": "20000000000000000",
+                "remainingPros": "0.02"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19979000000000000",
+                "balancePros": "0.019979",
+                "nonce": 2,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 0,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "0",
+                "remainingWei": "10000000000000000",
+                "remainingPros": "0.01"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19912663000000000",
+                "balancePros": "0.019912663",
+                "nonce": 3,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "205000000000000000000",
+            "lockedPros": "205.0",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "broadcastHash": "0x70345603b1d04a067fe2ba7ed9b3173d95047461cb6c81954904b6653a79632d",
+          "txHash": "0x70345603b1d04a067fe2ba7ed9b3173d95047461cb6c81954904b6653a79632d",
+          "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0x70345603b1d04a067fe2ba7ed9b3173d95047461cb6c81954904b6653a79632d",
+          "snapshotAfter": {
+            "blockNumber": "34730572",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "2007992000000000",
+                "balancePros": "0.002007992",
+                "nonce": 44,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 0,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "0",
+                "remainingWei": "20000000000000000",
+                "remainingPros": "0.02"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19946835000000000",
+                "balancePros": "0.019946835",
+                "nonce": 3,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 0,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "0",
+                "remainingWei": "10000000000000000",
+                "remainingPros": "0.01"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19912663000000000",
+                "balancePros": "0.019912663",
+                "nonce": 3,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "205000000000000000000",
+            "lockedPros": "205.0",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "outcome": "included",
+          "receipt": {
+            "blockNumber": "34730570",
+            "transactionIndex": 0,
+            "type": "0x53",
+            "status": 0,
+            "gasUsed": "32165",
+            "effectiveGasPriceWei": "1000000000",
+            "effectiveGasPriceGwei": "1.0",
+            "actualFeeWei": "32165000000000",
+            "actualFeePros": "0.000032165",
+            "payer": "0xe2931f39a866da63da7358cc558691b4d91ab100",
+            "senderDeltaWei": "-32165000000000",
+            "senderDeltaPros": "-0.000032165",
+            "sponsoredLogs": []
+          }
+        },
+        {
+          "label": "b-control",
+          "setup": "B clean run(1), gasLimit 60000 (reserve 0.0006 PROS)",
+          "sender": "B",
+          "senderAddress": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+          "kind": "sponsored-0x53",
+          "expect": {
+            "previewOk": true,
+            "reason": "OK",
+            "status": 1,
+            "sponsored": true
+          },
+          "preview": {
+            "ok": true,
+            "reason": 0,
+            "reasonName": "OK"
+          },
+          "gasLimit": "60000",
+          "maxFeePerGasWei": "10000000000",
+          "valueWei": "0",
+          "snapshotBefore": {
+            "blockNumber": "34730578",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "2007992000000000",
+                "balancePros": "0.002007992",
+                "nonce": 44,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 0,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "0",
+                "remainingWei": "20000000000000000",
+                "remainingPros": "0.02"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19946835000000000",
+                "balancePros": "0.019946835",
+                "nonce": 3,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 0,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "0",
+                "remainingWei": "10000000000000000",
+                "remainingPros": "0.01"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19912663000000000",
+                "balancePros": "0.019912663",
+                "nonce": 3,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "205000000000000000000",
+            "lockedPros": "205.0",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "broadcastHash": "0x0332a94570fe4d23a2287961e797b9197668efa8525427eb145f0dda9d85835d",
+          "txHash": "0x0332a94570fe4d23a2287961e797b9197668efa8525427eb145f0dda9d85835d",
+          "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0x0332a94570fe4d23a2287961e797b9197668efa8525427eb145f0dda9d85835d",
+          "snapshotAfter": {
+            "blockNumber": "34730584",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "2007992000000000",
+                "balancePros": "0.002007992",
+                "nonce": 44,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 0,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "0",
+                "remainingWei": "20000000000000000",
+                "remainingPros": "0.02"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19886835000000000",
+                "balancePros": "0.019886835",
+                "nonce": 4,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 0,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "0",
+                "remainingWei": "10000000000000000",
+                "remainingPros": "0.01"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19912663000000000",
+                "balancePros": "0.019912663",
+                "nonce": 3,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "205000000000000000000",
+            "lockedPros": "205.0",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "outcome": "included",
+          "receipt": {
+            "blockNumber": "34730581",
+            "transactionIndex": 0,
+            "type": "0x53",
+            "status": 0,
+            "gasUsed": "60000",
+            "effectiveGasPriceWei": "1000000000",
+            "effectiveGasPriceGwei": "1.0",
+            "actualFeeWei": "60000000000000",
+            "actualFeePros": "0.00006",
+            "payer": "0xe2931f39a866da63da7358cc558691b4d91ab100",
+            "senderDeltaWei": "-60000000000000",
+            "senderDeltaPros": "-0.00006",
+            "sponsoredLogs": []
+          },
+          "note": "Undersized gasLimit 60000: first-approval cold cost exceeds it (68,045 gasUsed on b-exhaust-1). OOG, no Sponsored log, no quota consumed, sender paid full fee, vault untouched."
+        },
+        {
+          "label": "a-approved-revert",
+          "setup": "A run(0): sponsor approves, ReferenceApp reverts (reserve 0.0015 PROS)",
+          "sender": "A",
+          "senderAddress": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+          "kind": "sponsored-0x53",
+          "expect": {
+            "previewOk": true,
+            "reason": "OK",
+            "status": 0,
+            "sponsored": true
+          },
+          "preview": {
+            "ok": true,
+            "reason": 0,
+            "reasonName": "OK"
+          },
+          "gasLimit": "150000",
+          "maxFeePerGasWei": "10000000000",
+          "valueWei": "0",
+          "snapshotBefore": {
+            "blockNumber": "34730591",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "2007992000000000",
+                "balancePros": "0.002007992",
+                "nonce": 44,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 0,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "0",
+                "remainingWei": "20000000000000000",
+                "remainingPros": "0.02"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19886835000000000",
+                "balancePros": "0.019886835",
+                "nonce": 4,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 0,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "0",
+                "remainingWei": "10000000000000000",
+                "remainingPros": "0.01"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19912663000000000",
+                "balancePros": "0.019912663",
+                "nonce": 3,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "205000000000000000000",
+            "lockedPros": "205.0",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "broadcastHash": "0x29cbbd673d6654de71cfad8c04ba2d211227b6daad980f290ae386dab08f3bed",
+          "txHash": "0x29cbbd673d6654de71cfad8c04ba2d211227b6daad980f290ae386dab08f3bed",
+          "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0x29cbbd673d6654de71cfad8c04ba2d211227b6daad980f290ae386dab08f3bed",
+          "snapshotAfter": {
+            "blockNumber": "34730595",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "2007992000000000",
+                "balancePros": "0.002007992",
+                "nonce": 45,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 1,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "1500000000000000",
+                "remainingWei": "18500000000000000",
+                "remainingPros": "0.0185"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19886835000000000",
+                "balancePros": "0.019886835",
+                "nonce": 4,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 0,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "0",
+                "remainingWei": "10000000000000000",
+                "remainingPros": "0.01"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19912663000000000",
+                "balancePros": "0.019912663",
+                "nonce": 3,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999931988000000000",
+            "lockedPros": "204.999931988",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "outcome": "included",
+          "receipt": {
+            "blockNumber": "34730592",
+            "transactionIndex": 0,
+            "type": "0x53",
+            "status": 0,
+            "gasUsed": "68012",
+            "effectiveGasPriceWei": "1000000000",
+            "effectiveGasPriceGwei": "1.0",
+            "actualFeeWei": "68012000000000",
+            "actualFeePros": "0.000068012",
+            "payer": "0xe2931f39a866da63da7358cc558691b4d91ab100",
+            "senderDeltaWei": "0",
+            "senderDeltaPros": "0.0",
+            "sponsoredLogs": [
+              {
+                "sender": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "nonce": 44,
+                "reservedWei": "1500000000000000",
+                "reservedPros": "0.0015",
+                "reason": 0
+              }
+            ]
+          }
+        },
+        {
+          "label": "a-direct-willpay-foreign",
+          "setup": "A plain-calls willPay(ctx.sender=B): preview for B is OK but msg.sender != ctx.sender, must return false and consume nothing",
+          "sender": "A",
+          "senderAddress": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+          "kind": "direct-willpay",
+          "expect": {
+            "previewOk": true,
+            "reason": "OK",
+            "status": 1,
+            "sponsored": false,
+            "willPayReturn": false
+          },
+          "preview": {
+            "ok": true,
+            "reason": 0,
+            "reasonName": "OK"
+          },
+          "gasLimit": "60000",
+          "maxFeePerGasWei": "10000000000",
+          "valueWei": "0",
+          "snapshotBefore": {
+            "blockNumber": "34730601",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "2007992000000000",
+                "balancePros": "0.002007992",
+                "nonce": 45,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 1,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "1500000000000000",
+                "remainingWei": "18500000000000000",
+                "remainingPros": "0.0185"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19886835000000000",
+                "balancePros": "0.019886835",
+                "nonce": 4,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 0,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "0",
+                "remainingWei": "10000000000000000",
+                "remainingPros": "0.01"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19912663000000000",
+                "balancePros": "0.019912663",
+                "nonce": 3,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999931988000000000",
+            "lockedPros": "204.999931988",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "willPayEthCallReturn": false,
+          "broadcastHash": "0xbd9f542ff6499ca5b45f775b35d9f66f4a08f3a6dc552144aab0599b47c6fe9b",
+          "txHash": "0xbd9f542ff6499ca5b45f775b35d9f66f4a08f3a6dc552144aab0599b47c6fe9b",
+          "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0xbd9f542ff6499ca5b45f775b35d9f66f4a08f3a6dc552144aab0599b47c6fe9b",
+          "snapshotAfter": {
+            "blockNumber": "34730609",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1979212000000000",
+                "balancePros": "0.001979212",
+                "nonce": 46,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 1,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "1500000000000000",
+                "remainingWei": "18500000000000000",
+                "remainingPros": "0.0185"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19886835000000000",
+                "balancePros": "0.019886835",
+                "nonce": 4,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 0,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "0",
+                "remainingWei": "10000000000000000",
+                "remainingPros": "0.01"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19912663000000000",
+                "balancePros": "0.019912663",
+                "nonce": 3,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999931988000000000",
+            "lockedPros": "204.999931988",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "outcome": "included",
+          "receipt": {
+            "blockNumber": "34730608",
+            "transactionIndex": 0,
+            "type": "0x2",
+            "status": 1,
+            "gasUsed": "28780",
+            "effectiveGasPriceWei": "1000000000",
+            "effectiveGasPriceGwei": "1.0",
+            "actualFeeWei": "28780000000000",
+            "actualFeePros": "0.00002878",
+            "payer": null,
+            "senderDeltaWei": "-28780000000000",
+            "senderDeltaPros": "-0.00002878",
+            "sponsoredLogs": []
+          }
+        },
+        {
+          "label": "b-exhaust-1",
+          "setup": "B run(1) gasLimit 470000 (reserve 0.0047 PROS; cumulative 0.0053/0.01)",
+          "sender": "B",
+          "senderAddress": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+          "kind": "sponsored-0x53",
+          "expect": {
+            "previewOk": true,
+            "reason": "OK",
+            "status": 1,
+            "sponsored": true
+          },
+          "preview": {
+            "ok": true,
+            "reason": 0,
+            "reasonName": "OK"
+          },
+          "gasLimit": "470000",
+          "maxFeePerGasWei": "10000000000",
+          "valueWei": "0",
+          "snapshotBefore": {
+            "blockNumber": "34730615",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1979212000000000",
+                "balancePros": "0.001979212",
+                "nonce": 46,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 1,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "1500000000000000",
+                "remainingWei": "18500000000000000",
+                "remainingPros": "0.0185"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19886835000000000",
+                "balancePros": "0.019886835",
+                "nonce": 4,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 0,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "0",
+                "remainingWei": "10000000000000000",
+                "remainingPros": "0.01"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19912663000000000",
+                "balancePros": "0.019912663",
+                "nonce": 3,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999931988000000000",
+            "lockedPros": "204.999931988",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "broadcastHash": "0xe6fdb57fe347bbb2b88e43f1eec5d305dcd1832c0e7d5f062c3639582fc1dbd5",
+          "txHash": "0xe6fdb57fe347bbb2b88e43f1eec5d305dcd1832c0e7d5f062c3639582fc1dbd5",
+          "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0xe6fdb57fe347bbb2b88e43f1eec5d305dcd1832c0e7d5f062c3639582fc1dbd5",
+          "snapshotAfter": {
+            "blockNumber": "34730623",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1979212000000000",
+                "balancePros": "0.001979212",
+                "nonce": 46,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 1,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "1500000000000000",
+                "remainingWei": "18500000000000000",
+                "remainingPros": "0.0185"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19886835000000000",
+                "balancePros": "0.019886835",
+                "nonce": 5,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 1,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "4700000000000000",
+                "remainingWei": "5300000000000000",
+                "remainingPros": "0.0053"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19912663000000000",
+                "balancePros": "0.019912663",
+                "nonce": 3,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999863943000000000",
+            "lockedPros": "204.999863943",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "outcome": "included",
+          "receipt": {
+            "blockNumber": "34730621",
+            "transactionIndex": 0,
+            "type": "0x53",
+            "status": 1,
+            "gasUsed": "68045",
+            "effectiveGasPriceWei": "1000000000",
+            "effectiveGasPriceGwei": "1.0",
+            "actualFeeWei": "68045000000000",
+            "actualFeePros": "0.000068045",
+            "payer": "0xe2931f39a866da63da7358cc558691b4d91ab100",
+            "senderDeltaWei": "0",
+            "senderDeltaPros": "0.0",
+            "sponsoredLogs": [
+              {
+                "sender": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "nonce": 4,
+                "reservedWei": "4700000000000000",
+                "reservedPros": "0.0047",
+                "reason": 0
+              }
+            ]
+          }
+        },
+        {
+          "label": "b-exhaust-2",
+          "setup": "B run(1) gasLimit 470000 (reserve 0.0047; cumulative exactly 0.01/0.01, remaining 0)",
+          "sender": "B",
+          "senderAddress": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+          "kind": "sponsored-0x53",
+          "expect": {
+            "previewOk": true,
+            "reason": "OK",
+            "status": 1,
+            "sponsored": true
+          },
+          "preview": {
+            "ok": true,
+            "reason": 0,
+            "reasonName": "OK"
+          },
+          "gasLimit": "470000",
+          "maxFeePerGasWei": "10000000000",
+          "valueWei": "0",
+          "snapshotBefore": {
+            "blockNumber": "34730629",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1979212000000000",
+                "balancePros": "0.001979212",
+                "nonce": 46,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 1,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "1500000000000000",
+                "remainingWei": "18500000000000000",
+                "remainingPros": "0.0185"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19886835000000000",
+                "balancePros": "0.019886835",
+                "nonce": 5,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 1,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "4700000000000000",
+                "remainingWei": "5300000000000000",
+                "remainingPros": "0.0053"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19912663000000000",
+                "balancePros": "0.019912663",
+                "nonce": 3,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999863943000000000",
+            "lockedPros": "204.999863943",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "broadcastHash": "0x63b66537957bb2f28d709c34173610c9ef2f278f5bfa5815577a94616619600c",
+          "txHash": "0x63b66537957bb2f28d709c34173610c9ef2f278f5bfa5815577a94616619600c",
+          "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0x63b66537957bb2f28d709c34173610c9ef2f278f5bfa5815577a94616619600c",
+          "snapshotAfter": {
+            "blockNumber": "34730638",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1979212000000000",
+                "balancePros": "0.001979212",
+                "nonce": 46,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 1,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "1500000000000000",
+                "remainingWei": "18500000000000000",
+                "remainingPros": "0.0185"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19886835000000000",
+                "balancePros": "0.019886835",
+                "nonce": 6,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 2,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "9400000000000000",
+                "remainingWei": "600000000000000",
+                "remainingPros": "0.0006"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19912663000000000",
+                "balancePros": "0.019912663",
+                "nonce": 3,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999812998000000000",
+            "lockedPros": "204.999812998",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "outcome": "included",
+          "receipt": {
+            "blockNumber": "34730634",
+            "transactionIndex": 0,
+            "type": "0x53",
+            "status": 1,
+            "gasUsed": "50945",
+            "effectiveGasPriceWei": "1000000000",
+            "effectiveGasPriceGwei": "1.0",
+            "actualFeeWei": "50945000000000",
+            "actualFeePros": "0.000050945",
+            "payer": "0xe2931f39a866da63da7358cc558691b4d91ab100",
+            "senderDeltaWei": "0",
+            "senderDeltaPros": "0.0",
+            "sponsoredLogs": [
+              {
+                "sender": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "nonce": 5,
+                "reservedWei": "4700000000000000",
+                "reservedPros": "0.0047",
+                "reason": 0
+              }
+            ]
+          }
+        },
+        {
+          "label": "b-final-exact-spend",
+          "setup": "B run(1) after wei budget exhausted (count 3/5 remains: wei budget binds)",
+          "sender": "B",
+          "senderAddress": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+          "kind": "sponsored-0x53",
+          "expect": {
+            "previewOk": false,
+            "reason": "QUOTA_EXHAUSTED",
+            "status": 0,
+            "sponsored": false
+          },
+          "preview": {
+            "ok": true,
+            "reason": 0,
+            "reasonName": "OK"
+          },
+          "gasLimit": "60000",
+          "maxFeePerGasWei": "10000000000",
+          "valueWei": "0",
+          "snapshotBefore": {
+            "blockNumber": "34730644",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1979212000000000",
+                "balancePros": "0.001979212",
+                "nonce": 46,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 1,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "1500000000000000",
+                "remainingWei": "18500000000000000",
+                "remainingPros": "0.0185"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19886835000000000",
+                "balancePros": "0.019886835",
+                "nonce": 6,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 2,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "9400000000000000",
+                "remainingWei": "600000000000000",
+                "remainingPros": "0.0006"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19912663000000000",
+                "balancePros": "0.019912663",
+                "nonce": 3,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999812998000000000",
+            "lockedPros": "204.999812998",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "broadcastHash": "0xd47eefc40f129a94cad1a62bdb5ce3a2dbfd28266af210cf0b66d9251b533543",
+          "txHash": "0xd47eefc40f129a94cad1a62bdb5ce3a2dbfd28266af210cf0b66d9251b533543",
+          "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0xd47eefc40f129a94cad1a62bdb5ce3a2dbfd28266af210cf0b66d9251b533543",
+          "snapshotAfter": {
+            "blockNumber": "34730648",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1979212000000000",
+                "balancePros": "0.001979212",
+                "nonce": 46,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 1,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "1500000000000000",
+                "remainingWei": "18500000000000000",
+                "remainingPros": "0.0185"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19886835000000000",
+                "balancePros": "0.019886835",
+                "nonce": 7,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19912663000000000",
+                "balancePros": "0.019912663",
+                "nonce": 3,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999762053000000000",
+            "lockedPros": "204.999762053",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "outcome": "included",
+          "receipt": {
+            "blockNumber": "34730646",
+            "transactionIndex": 0,
+            "type": "0x53",
+            "status": 1,
+            "gasUsed": "50945",
+            "effectiveGasPriceWei": "1000000000",
+            "effectiveGasPriceGwei": "1.0",
+            "actualFeeWei": "50945000000000",
+            "actualFeePros": "0.000050945",
+            "payer": "0xe2931f39a866da63da7358cc558691b4d91ab100",
+            "senderDeltaWei": "0",
+            "senderDeltaPros": "0.0",
+            "sponsoredLogs": [
+              {
+                "sender": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "nonce": 6,
+                "reservedWei": "600000000000000",
+                "reservedPros": "0.0006",
+                "reason": 0
+              }
+            ]
+          },
+          "note": "Intended as exhausted-decline, but phase-1 b-control OOG consumed no quota, so 0.0006 PROS remained and this tx spent it exactly (budget -> 0). The true exhausted decline is phase-2 case 1."
+        }
+      ],
+      "final": {
+        "blockNumber": "34730653",
+        "accounts": {
+          "A": {
+            "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+            "balanceWei": "1979212000000000",
+            "balancePros": "0.001979212",
+            "nonce": 46,
+            "authorized": true,
+            "countLimit": 20,
+            "usedCount": 1,
+            "weiBudgetWei": "20000000000000000",
+            "usedWeiWei": "1500000000000000",
+            "remainingWei": "18500000000000000",
+            "remainingPros": "0.0185"
+          },
+          "B": {
+            "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+            "balanceWei": "19886835000000000",
+            "balancePros": "0.019886835",
+            "nonce": 7,
+            "authorized": true,
+            "countLimit": 5,
+            "usedCount": 3,
+            "weiBudgetWei": "10000000000000000",
+            "usedWeiWei": "10000000000000000",
+            "remainingWei": "0",
+            "remainingPros": "0.0"
+          },
+          "C": {
+            "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+            "balanceWei": "19912663000000000",
+            "balancePros": "0.019912663",
+            "nonce": 3,
+            "authorized": false,
+            "countLimit": 0,
+            "usedCount": 0,
+            "weiBudgetWei": "0",
+            "usedWeiWei": "0",
+            "remainingWei": "0",
+            "remainingPros": "0.0"
+          }
+        },
+        "lockedWei": "204999762053000000000",
+        "lockedPros": "204.999762053",
+        "vaultMaxGasPriceWei": "10000000000"
+      },
+      "verdict": {
+        "allPassed": false,
+        "checks": [
+          {
+            "case": "c-spoof-payerdata",
+            "check": "preview",
+            "ok": true
+          },
+          {
+            "case": "c-spoof-payerdata",
+            "check": "included",
+            "ok": true
+          },
+          {
+            "case": "c-spoof-payerdata",
+            "check": "status",
+            "ok": true
+          },
+          {
+            "case": "c-spoof-payerdata",
+            "check": "sponsored-log",
+            "ok": true
+          },
+          {
+            "case": "c-spoof-payerdata",
+            "check": "sender-paid-decline-gas",
+            "ok": true
+          },
+          {
+            "case": "c-spoof-payerdata",
+            "check": "budget-unchanged",
+            "ok": true
+          },
+          {
+            "case": "a-value-tamper",
+            "check": "preview",
+            "ok": true
+          },
+          {
+            "case": "a-value-tamper",
+            "check": "included",
+            "ok": true
+          },
+          {
+            "case": "a-value-tamper",
+            "check": "status",
+            "ok": true
+          },
+          {
+            "case": "a-value-tamper",
+            "check": "sponsored-log",
+            "ok": true
+          },
+          {
+            "case": "a-value-tamper",
+            "check": "sender-paid-decline-gas",
+            "ok": false
+          },
+          {
+            "case": "a-value-tamper",
+            "check": "budget-unchanged",
+            "ok": true
+          },
+          {
+            "case": "a-bad-selector",
+            "check": "preview",
+            "ok": true
+          },
+          {
+            "case": "a-bad-selector",
+            "check": "included",
+            "ok": true
+          },
+          {
+            "case": "a-bad-selector",
+            "check": "status",
+            "ok": true
+          },
+          {
+            "case": "a-bad-selector",
+            "check": "sponsored-log",
+            "ok": true
+          },
+          {
+            "case": "a-bad-selector",
+            "check": "sender-paid-decline-gas",
+            "ok": true
+          },
+          {
+            "case": "a-bad-selector",
+            "check": "budget-unchanged",
+            "ok": true
+          },
+          {
+            "case": "a-fee-cap",
+            "check": "preview",
+            "ok": true
+          },
+          {
+            "case": "a-fee-cap",
+            "check": "pre-inclusion-rejection-allowed",
+            "ok": true
+          },
+          {
+            "case": "a-fee-cap",
+            "check": "budget-unchanged",
+            "ok": true
+          },
+          {
+            "case": "b-gas-cap",
+            "check": "preview",
+            "ok": true
+          },
+          {
+            "case": "b-gas-cap",
+            "check": "included",
+            "ok": true
+          },
+          {
+            "case": "b-gas-cap",
+            "check": "status",
+            "ok": true
+          },
+          {
+            "case": "b-gas-cap",
+            "check": "sponsored-log",
+            "ok": true
+          },
+          {
+            "case": "b-gas-cap",
+            "check": "sender-paid-decline-gas",
+            "ok": true
+          },
+          {
+            "case": "b-gas-cap",
+            "check": "budget-unchanged",
+            "ok": true
+          },
+          {
+            "case": "b-control",
+            "check": "preview",
+            "ok": true
+          },
+          {
+            "case": "b-control",
+            "check": "included",
+            "ok": true
+          },
+          {
+            "case": "b-control",
+            "check": "status",
+            "ok": false
+          },
+          {
+            "case": "b-control",
+            "check": "sponsored-log",
+            "ok": false
+          },
+          {
+            "case": "b-control",
+            "check": "sender-paid-nothing",
+            "ok": false
+          },
+          {
+            "case": "a-approved-revert",
+            "check": "preview",
+            "ok": true
+          },
+          {
+            "case": "a-approved-revert",
+            "check": "included",
+            "ok": true
+          },
+          {
+            "case": "a-approved-revert",
+            "check": "status",
+            "ok": true
+          },
+          {
+            "case": "a-approved-revert",
+            "check": "sponsored-log",
+            "ok": true
+          },
+          {
+            "case": "a-approved-revert",
+            "check": "sender-paid-nothing",
+            "ok": true
+          },
+          {
+            "case": "a-direct-willpay-foreign",
+            "check": "preview",
+            "ok": true
+          },
+          {
+            "case": "a-direct-willpay-foreign",
+            "check": "included",
+            "ok": true
+          },
+          {
+            "case": "a-direct-willpay-foreign",
+            "check": "status",
+            "ok": true
+          },
+          {
+            "case": "a-direct-willpay-foreign",
+            "check": "sponsored-log",
+            "ok": true
+          },
+          {
+            "case": "a-direct-willpay-foreign",
+            "check": "willpay-returned-false",
+            "ok": true
+          },
+          {
+            "case": "a-direct-willpay-foreign",
+            "check": "sender-paid-gas",
+            "ok": true
+          },
+          {
+            "case": "a-direct-willpay-foreign",
+            "check": "foreign-budget-unchanged",
+            "ok": true
+          },
+          {
+            "case": "b-exhaust-1",
+            "check": "preview",
+            "ok": true
+          },
+          {
+            "case": "b-exhaust-1",
+            "check": "included",
+            "ok": true
+          },
+          {
+            "case": "b-exhaust-1",
+            "check": "status",
+            "ok": true
+          },
+          {
+            "case": "b-exhaust-1",
+            "check": "sponsored-log",
+            "ok": true
+          },
+          {
+            "case": "b-exhaust-1",
+            "check": "sender-paid-nothing",
+            "ok": true
+          },
+          {
+            "case": "b-exhaust-2",
+            "check": "preview",
+            "ok": true
+          },
+          {
+            "case": "b-exhaust-2",
+            "check": "included",
+            "ok": true
+          },
+          {
+            "case": "b-exhaust-2",
+            "check": "status",
+            "ok": true
+          },
+          {
+            "case": "b-exhaust-2",
+            "check": "sponsored-log",
+            "ok": true
+          },
+          {
+            "case": "b-exhaust-2",
+            "check": "sender-paid-nothing",
+            "ok": true
+          },
+          {
+            "case": "b-exhausted-decline",
+            "check": "preview",
+            "ok": false
+          },
+          {
+            "case": "b-exhausted-decline",
+            "check": "included",
+            "ok": true
+          },
+          {
+            "case": "b-exhausted-decline",
+            "check": "status",
+            "ok": false
+          },
+          {
+            "case": "b-exhausted-decline",
+            "check": "sponsored-log",
+            "ok": false
+          },
+          {
+            "case": "b-exhausted-decline",
+            "check": "sender-paid-decline-gas",
+            "ok": false
+          },
+          {
+            "case": "b-exhausted-decline",
+            "check": "budget-unchanged",
+            "ok": false
+          }
+        ]
+      }
+    },
+    "phase2": {
+      "generatedAt": "2026-12-15T21:03:20.925Z",
+      "chainId": 688689,
+      "broadcast": true,
+      "phase": 2,
+      "sponsor": "0xe2931f39a866da63da7358cc558691b4d91ab100",
+      "registry": "0x6971878d08a820dcd2ac83a879752788ade4f6c5",
+      "referenceApp": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+      "initial": {
+        "blockNumber": "34730729",
+        "accounts": {
+          "A": {
+            "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+            "balanceWei": "1979212000000000",
+            "balancePros": "0.001979212",
+            "nonce": 46,
+            "authorized": true,
+            "countLimit": 20,
+            "usedCount": 1,
+            "weiBudgetWei": "20000000000000000",
+            "usedWeiWei": "1500000000000000",
+            "remainingWei": "18500000000000000",
+            "remainingPros": "0.0185"
+          },
+          "B": {
+            "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+            "balanceWei": "19886835000000000",
+            "balancePros": "0.019886835",
+            "nonce": 7,
+            "authorized": true,
+            "countLimit": 5,
+            "usedCount": 3,
+            "weiBudgetWei": "10000000000000000",
+            "usedWeiWei": "10000000000000000",
+            "remainingWei": "0",
+            "remainingPros": "0.0"
+          },
+          "C": {
+            "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+            "balanceWei": "19912663000000000",
+            "balancePros": "0.019912663",
+            "nonce": 3,
+            "authorized": false,
+            "countLimit": 0,
+            "usedCount": 0,
+            "weiBudgetWei": "0",
+            "usedWeiWei": "0",
+            "remainingWei": "0",
+            "remainingPros": "0.0"
+          }
+        },
+        "lockedWei": "204999762053000000000",
+        "lockedPros": "204.999762053",
+        "vaultMaxGasPriceWei": "10000000000"
+      },
+      "cases": [
+        {
+          "label": "b-exhausted-decline",
+          "setup": "B run(1) with wei budget exactly exhausted in phase 1 (count 3/5 remains)",
+          "sender": "B",
+          "senderAddress": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+          "kind": "sponsored-0x53",
+          "expect": {
+            "previewOk": false,
+            "reason": "QUOTA_EXHAUSTED",
+            "status": 0,
+            "sponsored": false
+          },
+          "preview": {
+            "ok": false,
+            "reason": 6,
+            "reasonName": "QUOTA_EXHAUSTED"
+          },
+          "gasLimit": "150000",
+          "maxFeePerGasWei": "10000000000",
+          "valueWei": "0",
+          "snapshotBefore": {
+            "blockNumber": "34730732",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1979212000000000",
+                "balancePros": "0.001979212",
+                "nonce": 46,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 1,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "1500000000000000",
+                "remainingWei": "18500000000000000",
+                "remainingPros": "0.0185"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19886835000000000",
+                "balancePros": "0.019886835",
+                "nonce": 7,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19912663000000000",
+                "balancePros": "0.019912663",
+                "nonce": 3,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999762053000000000",
+            "lockedPros": "204.999762053",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "broadcastHash": "0xcfe3f2b4b4bddb6e9445040c469cbe921b585382917486d6b3aacd5233525874",
+          "txHash": "0xcfe3f2b4b4bddb6e9445040c469cbe921b585382917486d6b3aacd5233525874",
+          "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0xcfe3f2b4b4bddb6e9445040c469cbe921b585382917486d6b3aacd5233525874",
+          "snapshotAfter": {
+            "blockNumber": "34730740",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1979212000000000",
+                "balancePros": "0.001979212",
+                "nonce": 46,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 1,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "1500000000000000",
+                "remainingWei": "18500000000000000",
+                "remainingPros": "0.0185"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19845338000000000",
+                "balancePros": "0.019845338",
+                "nonce": 8,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19912663000000000",
+                "balancePros": "0.019912663",
+                "nonce": 3,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999762053000000000",
+            "lockedPros": "204.999762053",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "outcome": "included",
+          "receipt": {
+            "blockNumber": "34730738",
+            "transactionIndex": 0,
+            "type": "0x53",
+            "status": 0,
+            "gasUsed": "41497",
+            "effectiveGasPriceWei": "1000000000",
+            "effectiveGasPriceGwei": "1.0",
+            "actualFeeWei": "41497000000000",
+            "actualFeePros": "0.000041497",
+            "payer": "0xe2931f39a866da63da7358cc558691b4d91ab100",
+            "senderDeltaWei": "-41497000000000",
+            "senderDeltaPros": "-0.000041497",
+            "sponsoredLogs": []
+          }
+        },
+        {
+          "label": "a-clean-150k-10gwei",
+          "setup": "A clean run(1), gasLimit 150000, maxFee 10 gwei (reserve 0.0015)",
+          "sender": "A",
+          "senderAddress": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+          "kind": "sponsored-0x53",
+          "expect": {
+            "previewOk": true,
+            "reason": "OK",
+            "status": 1,
+            "sponsored": true
+          },
+          "preview": {
+            "ok": true,
+            "reason": 0,
+            "reasonName": "OK"
+          },
+          "gasLimit": "150000",
+          "maxFeePerGasWei": "10000000000",
+          "valueWei": "0",
+          "snapshotBefore": {
+            "blockNumber": "34730745",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1979212000000000",
+                "balancePros": "0.001979212",
+                "nonce": 46,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 1,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "1500000000000000",
+                "remainingWei": "18500000000000000",
+                "remainingPros": "0.0185"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19845338000000000",
+                "balancePros": "0.019845338",
+                "nonce": 8,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19912663000000000",
+                "balancePros": "0.019912663",
+                "nonce": 3,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999762053000000000",
+            "lockedPros": "204.999762053",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "broadcastHash": "0x6433e9024b44aa847f4aabbf5d1f7336726d08480fa133b740327f690e3b36d1",
+          "txHash": "0x6433e9024b44aa847f4aabbf5d1f7336726d08480fa133b740327f690e3b36d1",
+          "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0x6433e9024b44aa847f4aabbf5d1f7336726d08480fa133b740327f690e3b36d1",
+          "snapshotAfter": {
+            "blockNumber": "34730754",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1979212000000000",
+                "balancePros": "0.001979212",
+                "nonce": 47,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 2,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "3000000000000000",
+                "remainingWei": "17000000000000000",
+                "remainingPros": "0.017"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19845338000000000",
+                "balancePros": "0.019845338",
+                "nonce": 8,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19912663000000000",
+                "balancePros": "0.019912663",
+                "nonce": 3,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999711108000000000",
+            "lockedPros": "204.999711108",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "outcome": "included",
+          "receipt": {
+            "blockNumber": "34730751",
+            "transactionIndex": 1,
+            "type": "0x53",
+            "status": 1,
+            "gasUsed": "50945",
+            "effectiveGasPriceWei": "1000000000",
+            "effectiveGasPriceGwei": "1.0",
+            "actualFeeWei": "50945000000000",
+            "actualFeePros": "0.000050945",
+            "payer": "0xe2931f39a866da63da7358cc558691b4d91ab100",
+            "senderDeltaWei": "0",
+            "senderDeltaPros": "0.0",
+            "sponsoredLogs": [
+              {
+                "sender": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "nonce": 46,
+                "reservedWei": "1500000000000000",
+                "reservedPros": "0.0015",
+                "reason": 0
+              }
+            ]
+          }
+        },
+        {
+          "label": "c-spoof-claims-b",
+          "setup": "C sends run(1), payerData claims B (repeat spoof, different claimed identity)",
+          "sender": "C",
+          "senderAddress": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+          "kind": "sponsored-0x53",
+          "expect": {
+            "previewOk": false,
+            "reason": "UNAUTHORIZED",
+            "status": 0,
+            "sponsored": false
+          },
+          "preview": {
+            "ok": false,
+            "reason": 8,
+            "reasonName": "UNAUTHORIZED"
+          },
+          "gasLimit": "150000",
+          "maxFeePerGasWei": "10000000000",
+          "valueWei": "0",
+          "snapshotBefore": {
+            "blockNumber": "34730760",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1979212000000000",
+                "balancePros": "0.001979212",
+                "nonce": 47,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 2,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "3000000000000000",
+                "remainingWei": "17000000000000000",
+                "remainingPros": "0.017"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19845338000000000",
+                "balancePros": "0.019845338",
+                "nonce": 8,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19912663000000000",
+                "balancePros": "0.019912663",
+                "nonce": 3,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999711108000000000",
+            "lockedPros": "204.999711108",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "broadcastHash": "0x68c32f71579cce995cea83e0fc4b5eb6d4fb062997432325f6f94be2686af7f1",
+          "txHash": "0x68c32f71579cce995cea83e0fc4b5eb6d4fb062997432325f6f94be2686af7f1",
+          "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0x68c32f71579cce995cea83e0fc4b5eb6d4fb062997432325f6f94be2686af7f1",
+          "snapshotAfter": {
+            "blockNumber": "34730767",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1979212000000000",
+                "balancePros": "0.001979212",
+                "nonce": 47,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 2,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "3000000000000000",
+                "remainingWei": "17000000000000000",
+                "remainingPros": "0.017"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19845338000000000",
+                "balancePros": "0.019845338",
+                "nonce": 8,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19875446000000000",
+                "balancePros": "0.019875446",
+                "nonce": 4,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999711108000000000",
+            "lockedPros": "204.999711108",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "outcome": "included",
+          "receipt": {
+            "blockNumber": "34730764",
+            "transactionIndex": 1,
+            "type": "0x53",
+            "status": 0,
+            "gasUsed": "37217",
+            "effectiveGasPriceWei": "1000000000",
+            "effectiveGasPriceGwei": "1.0",
+            "actualFeeWei": "37217000000000",
+            "actualFeePros": "0.000037217",
+            "payer": "0xe2931f39a866da63da7358cc558691b4d91ab100",
+            "senderDeltaWei": "-37217000000000",
+            "senderDeltaPros": "-0.000037217",
+            "sponsoredLogs": []
+          }
+        },
+        {
+          "label": "a-clean-80k-2gwei",
+          "setup": "A clean run(1), gasLimit 80000, maxFee 2 gwei (reserve 0.00016)",
+          "sender": "A",
+          "senderAddress": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+          "kind": "sponsored-0x53",
+          "expect": {
+            "previewOk": true,
+            "reason": "OK",
+            "status": 1,
+            "sponsored": true
+          },
+          "preview": {
+            "ok": true,
+            "reason": 0,
+            "reasonName": "OK"
+          },
+          "gasLimit": "80000",
+          "maxFeePerGasWei": "2000000000",
+          "valueWei": "0",
+          "snapshotBefore": {
+            "blockNumber": "34730772",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1979212000000000",
+                "balancePros": "0.001979212",
+                "nonce": 47,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 2,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "3000000000000000",
+                "remainingWei": "17000000000000000",
+                "remainingPros": "0.017"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19845338000000000",
+                "balancePros": "0.019845338",
+                "nonce": 8,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19875446000000000",
+                "balancePros": "0.019875446",
+                "nonce": 4,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999711108000000000",
+            "lockedPros": "204.999711108",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "broadcastHash": "0x945a72a4ef1b6ec609ea01e162cb651b5a2cede898c1359fd2c89594690e0c88",
+          "txHash": "0x945a72a4ef1b6ec609ea01e162cb651b5a2cede898c1359fd2c89594690e0c88",
+          "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0x945a72a4ef1b6ec609ea01e162cb651b5a2cede898c1359fd2c89594690e0c88",
+          "snapshotAfter": {
+            "blockNumber": "34730779",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1979212000000000",
+                "balancePros": "0.001979212",
+                "nonce": 48,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 3,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "3160000000000000",
+                "remainingWei": "16840000000000000",
+                "remainingPros": "0.01684"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19845338000000000",
+                "balancePros": "0.019845338",
+                "nonce": 8,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19875446000000000",
+                "balancePros": "0.019875446",
+                "nonce": 4,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999660163000000000",
+            "lockedPros": "204.999660163",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "outcome": "included",
+          "receipt": {
+            "blockNumber": "34730777",
+            "transactionIndex": 0,
+            "type": "0x53",
+            "status": 1,
+            "gasUsed": "50945",
+            "effectiveGasPriceWei": "1000000000",
+            "effectiveGasPriceGwei": "1.0",
+            "actualFeeWei": "50945000000000",
+            "actualFeePros": "0.000050945",
+            "payer": "0xe2931f39a866da63da7358cc558691b4d91ab100",
+            "senderDeltaWei": "0",
+            "senderDeltaPros": "0.0",
+            "sponsoredLogs": [
+              {
+                "sender": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "nonce": 47,
+                "reservedWei": "160000000000000",
+                "reservedPros": "0.00016",
+                "reason": 0
+              }
+            ]
+          }
+        },
+        {
+          "label": "b-value-tamper",
+          "setup": "B run(1) with value 1 wei (repeat tamper, different sender; value check precedes budget)",
+          "sender": "B",
+          "senderAddress": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+          "kind": "sponsored-0x53",
+          "expect": {
+            "previewOk": false,
+            "reason": "VALUE_TOO_HIGH",
+            "status": 0,
+            "sponsored": false
+          },
+          "preview": {
+            "ok": false,
+            "reason": 3,
+            "reasonName": "VALUE_TOO_HIGH"
+          },
+          "gasLimit": "150000",
+          "maxFeePerGasWei": "10000000000",
+          "valueWei": "1",
+          "snapshotBefore": {
+            "blockNumber": "34730785",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1979212000000000",
+                "balancePros": "0.001979212",
+                "nonce": 48,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 3,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "3160000000000000",
+                "remainingWei": "16840000000000000",
+                "remainingPros": "0.01684"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19845338000000000",
+                "balancePros": "0.019845338",
+                "nonce": 8,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19875446000000000",
+                "balancePros": "0.019875446",
+                "nonce": 4,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999660163000000000",
+            "lockedPros": "204.999660163",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "broadcastHash": "0x8783c638682db0274228713455b73ebb6e0bd9b54563c9065f17f4b0f0936dec",
+          "txHash": "0x8783c638682db0274228713455b73ebb6e0bd9b54563c9065f17f4b0f0936dec",
+          "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0x8783c638682db0274228713455b73ebb6e0bd9b54563c9065f17f4b0f0936dec",
+          "snapshotAfter": {
+            "blockNumber": "34730790",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1979212000000000",
+                "balancePros": "0.001979212",
+                "nonce": 48,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 3,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "3160000000000000",
+                "remainingWei": "16840000000000000",
+                "remainingPros": "0.01684"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19815485000000000",
+                "balancePros": "0.019815485",
+                "nonce": 9,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19875446000000000",
+                "balancePros": "0.019875446",
+                "nonce": 4,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999660163000000000",
+            "lockedPros": "204.999660163",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "outcome": "included",
+          "receipt": {
+            "blockNumber": "34730788",
+            "transactionIndex": 0,
+            "type": "0x53",
+            "status": 0,
+            "gasUsed": "29853",
+            "effectiveGasPriceWei": "1000000000",
+            "effectiveGasPriceGwei": "1.0",
+            "actualFeeWei": "29853000000000",
+            "actualFeePros": "0.000029853",
+            "payer": "0xe2931f39a866da63da7358cc558691b4d91ab100",
+            "senderDeltaWei": "-29853000000000",
+            "senderDeltaPros": "-0.000029853",
+            "sponsoredLogs": []
+          }
+        },
+        {
+          "label": "a-clean-100k-5gwei",
+          "setup": "A clean run(1), gasLimit 100000, maxFee 5 gwei (reserve 0.0005)",
+          "sender": "A",
+          "senderAddress": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+          "kind": "sponsored-0x53",
+          "expect": {
+            "previewOk": true,
+            "reason": "OK",
+            "status": 1,
+            "sponsored": true
+          },
+          "preview": {
+            "ok": true,
+            "reason": 0,
+            "reasonName": "OK"
+          },
+          "gasLimit": "100000",
+          "maxFeePerGasWei": "5000000000",
+          "valueWei": "0",
+          "snapshotBefore": {
+            "blockNumber": "34730795",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1979212000000000",
+                "balancePros": "0.001979212",
+                "nonce": 48,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 3,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "3160000000000000",
+                "remainingWei": "16840000000000000",
+                "remainingPros": "0.01684"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19815485000000000",
+                "balancePros": "0.019815485",
+                "nonce": 9,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19875446000000000",
+                "balancePros": "0.019875446",
+                "nonce": 4,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999660163000000000",
+            "lockedPros": "204.999660163",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "broadcastHash": "0x2a7e53553665b145335a4f40a173f6005e0ef689ce426347fd224ae4f35d41cd",
+          "txHash": "0x2a7e53553665b145335a4f40a173f6005e0ef689ce426347fd224ae4f35d41cd",
+          "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0x2a7e53553665b145335a4f40a173f6005e0ef689ce426347fd224ae4f35d41cd",
+          "snapshotAfter": {
+            "blockNumber": "34730801",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1979212000000000",
+                "balancePros": "0.001979212",
+                "nonce": 49,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 4,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "3660000000000000",
+                "remainingWei": "16340000000000000",
+                "remainingPros": "0.01634"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19815485000000000",
+                "balancePros": "0.019815485",
+                "nonce": 9,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19875446000000000",
+                "balancePros": "0.019875446",
+                "nonce": 4,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999609218000000000",
+            "lockedPros": "204.999609218",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "outcome": "included",
+          "receipt": {
+            "blockNumber": "34730799",
+            "transactionIndex": 0,
+            "type": "0x53",
+            "status": 1,
+            "gasUsed": "50945",
+            "effectiveGasPriceWei": "1000000000",
+            "effectiveGasPriceGwei": "1.0",
+            "actualFeeWei": "50945000000000",
+            "actualFeePros": "0.000050945",
+            "payer": "0xe2931f39a866da63da7358cc558691b4d91ab100",
+            "senderDeltaWei": "0",
+            "senderDeltaPros": "0.0",
+            "sponsoredLogs": [
+              {
+                "sender": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "nonce": 48,
+                "reservedWei": "500000000000000",
+                "reservedPros": "0.0005",
+                "reason": 0
+              }
+            ]
+          }
+        },
+        {
+          "label": "a-bad-target",
+          "setup": "A sends run(1) calldata to QuotaSponsor itself (non-allowlisted target)",
+          "sender": "A",
+          "senderAddress": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+          "kind": "sponsored-0x53",
+          "expect": {
+            "previewOk": false,
+            "reason": "NOT_ALLOWLISTED",
+            "status": 0,
+            "sponsored": false
+          },
+          "preview": {
+            "ok": false,
+            "reason": 2,
+            "reasonName": "NOT_ALLOWLISTED"
+          },
+          "gasLimit": "150000",
+          "maxFeePerGasWei": "10000000000",
+          "valueWei": "0",
+          "snapshotBefore": {
+            "blockNumber": "34730807",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1979212000000000",
+                "balancePros": "0.001979212",
+                "nonce": 49,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 4,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "3660000000000000",
+                "remainingWei": "16340000000000000",
+                "remainingPros": "0.01634"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19815485000000000",
+                "balancePros": "0.019815485",
+                "nonce": 9,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19875446000000000",
+                "balancePros": "0.019875446",
+                "nonce": 4,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999609218000000000",
+            "lockedPros": "204.999609218",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "broadcastHash": "0x3ae15de4a32c2820f890060e530ac8dedb67623a8e02a90c8793e3dbce607e22",
+          "txHash": "0x3ae15de4a32c2820f890060e530ac8dedb67623a8e02a90c8793e3dbce607e22",
+          "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0x3ae15de4a32c2820f890060e530ac8dedb67623a8e02a90c8793e3dbce607e22",
+          "snapshotAfter": {
+            "blockNumber": "34730812",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1951494000000000",
+                "balancePros": "0.001951494",
+                "nonce": 50,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 4,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "3660000000000000",
+                "remainingWei": "16340000000000000",
+                "remainingPros": "0.01634"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19815485000000000",
+                "balancePros": "0.019815485",
+                "nonce": 9,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19875446000000000",
+                "balancePros": "0.019875446",
+                "nonce": 4,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999609218000000000",
+            "lockedPros": "204.999609218",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "outcome": "included",
+          "receipt": {
+            "blockNumber": "34730810",
+            "transactionIndex": 0,
+            "type": "0x53",
+            "status": 0,
+            "gasUsed": "27718",
+            "effectiveGasPriceWei": "1000000000",
+            "effectiveGasPriceGwei": "1.0",
+            "actualFeeWei": "27718000000000",
+            "actualFeePros": "0.000027718",
+            "payer": "0xe2931f39a866da63da7358cc558691b4d91ab100",
+            "senderDeltaWei": "-27718000000000",
+            "senderDeltaPros": "-0.000027718",
+            "sponsoredLogs": []
+          }
+        },
+        {
+          "label": "a-clean-500k-1gwei",
+          "setup": "A clean run(1), gasLimit 500000 at per-call cap, maxFee 1 gwei (reserve 0.0005)",
+          "sender": "A",
+          "senderAddress": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+          "kind": "sponsored-0x53",
+          "expect": {
+            "previewOk": true,
+            "reason": "OK",
+            "status": 1,
+            "sponsored": true
+          },
+          "preview": {
+            "ok": true,
+            "reason": 0,
+            "reasonName": "OK"
+          },
+          "gasLimit": "500000",
+          "maxFeePerGasWei": "1000000000",
+          "valueWei": "0",
+          "snapshotBefore": {
+            "blockNumber": "34730817",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1951494000000000",
+                "balancePros": "0.001951494",
+                "nonce": 50,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 4,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "3660000000000000",
+                "remainingWei": "16340000000000000",
+                "remainingPros": "0.01634"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19815485000000000",
+                "balancePros": "0.019815485",
+                "nonce": 9,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19875446000000000",
+                "balancePros": "0.019875446",
+                "nonce": 4,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999609218000000000",
+            "lockedPros": "204.999609218",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "broadcastHash": "0xea5ad116e5a981edea49862eab2c637e86b1669eaa8f5bfb4869468f7aeebd5e",
+          "txHash": "0xea5ad116e5a981edea49862eab2c637e86b1669eaa8f5bfb4869468f7aeebd5e",
+          "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0xea5ad116e5a981edea49862eab2c637e86b1669eaa8f5bfb4869468f7aeebd5e",
+          "snapshotAfter": {
+            "blockNumber": "34730826",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1951494000000000",
+                "balancePros": "0.001951494",
+                "nonce": 51,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 5,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "4160000000000000",
+                "remainingWei": "15840000000000000",
+                "remainingPros": "0.01584"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19815485000000000",
+                "balancePros": "0.019815485",
+                "nonce": 9,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19875446000000000",
+                "balancePros": "0.019875446",
+                "nonce": 4,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999558273000000000",
+            "lockedPros": "204.999558273",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "outcome": "included",
+          "receipt": {
+            "blockNumber": "34730823",
+            "transactionIndex": 0,
+            "type": "0x53",
+            "status": 1,
+            "gasUsed": "50945",
+            "effectiveGasPriceWei": "1000000000",
+            "effectiveGasPriceGwei": "1.0",
+            "actualFeeWei": "50945000000000",
+            "actualFeePros": "0.000050945",
+            "payer": "0xe2931f39a866da63da7358cc558691b4d91ab100",
+            "senderDeltaWei": "0",
+            "senderDeltaPros": "0.0",
+            "sponsoredLogs": [
+              {
+                "sender": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "nonce": 50,
+                "reservedWei": "500000000000000",
+                "reservedPros": "0.0005",
+                "reason": 0
+              }
+            ]
+          }
+        },
+        {
+          "label": "c-clean-unauthorized",
+          "setup": "C clean run(1) with empty payerData (no spoof, still zero quota)",
+          "sender": "C",
+          "senderAddress": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+          "kind": "sponsored-0x53",
+          "expect": {
+            "previewOk": false,
+            "reason": "UNAUTHORIZED",
+            "status": 0,
+            "sponsored": false
+          },
+          "preview": {
+            "ok": false,
+            "reason": 8,
+            "reasonName": "UNAUTHORIZED"
+          },
+          "gasLimit": "150000",
+          "maxFeePerGasWei": "10000000000",
+          "valueWei": "0",
+          "snapshotBefore": {
+            "blockNumber": "34730832",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1951494000000000",
+                "balancePros": "0.001951494",
+                "nonce": 51,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 5,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "4160000000000000",
+                "remainingWei": "15840000000000000",
+                "remainingPros": "0.01584"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19815485000000000",
+                "balancePros": "0.019815485",
+                "nonce": 9,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19875446000000000",
+                "balancePros": "0.019875446",
+                "nonce": 4,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999558273000000000",
+            "lockedPros": "204.999558273",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "broadcastHash": "0xcd234fdfe5a6bde2059771dc546cf6195edcc14b5ef75afc6b4b1ae837f623a3",
+          "txHash": "0xcd234fdfe5a6bde2059771dc546cf6195edcc14b5ef75afc6b4b1ae837f623a3",
+          "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0xcd234fdfe5a6bde2059771dc546cf6195edcc14b5ef75afc6b4b1ae837f623a3",
+          "snapshotAfter": {
+            "blockNumber": "34730840",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1951494000000000",
+                "balancePros": "0.001951494",
+                "nonce": 51,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 5,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "4160000000000000",
+                "remainingWei": "15840000000000000",
+                "remainingPros": "0.01584"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19815485000000000",
+                "balancePros": "0.019815485",
+                "nonce": 9,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19838737000000000",
+                "balancePros": "0.019838737",
+                "nonce": 5,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999558273000000000",
+            "lockedPros": "204.999558273",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "outcome": "included",
+          "receipt": {
+            "blockNumber": "34730838",
+            "transactionIndex": 0,
+            "type": "0x53",
+            "status": 0,
+            "gasUsed": "36709",
+            "effectiveGasPriceWei": "1000000000",
+            "effectiveGasPriceGwei": "1.0",
+            "actualFeeWei": "36709000000000",
+            "actualFeePros": "0.000036709",
+            "payer": "0xe2931f39a866da63da7358cc558691b4d91ab100",
+            "senderDeltaWei": "-36709000000000",
+            "senderDeltaPros": "-0.000036709",
+            "sponsoredLogs": []
+          }
+        },
+        {
+          "label": "a-clean-200k-3gwei",
+          "setup": "A clean run(1), gasLimit 200000, maxFee 3 gwei (reserve 0.0006)",
+          "sender": "A",
+          "senderAddress": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+          "kind": "sponsored-0x53",
+          "expect": {
+            "previewOk": true,
+            "reason": "OK",
+            "status": 1,
+            "sponsored": true
+          },
+          "preview": {
+            "ok": true,
+            "reason": 0,
+            "reasonName": "OK"
+          },
+          "gasLimit": "200000",
+          "maxFeePerGasWei": "3000000000",
+          "valueWei": "0",
+          "snapshotBefore": {
+            "blockNumber": "34730846",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1951494000000000",
+                "balancePros": "0.001951494",
+                "nonce": 51,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 5,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "4160000000000000",
+                "remainingWei": "15840000000000000",
+                "remainingPros": "0.01584"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19815485000000000",
+                "balancePros": "0.019815485",
+                "nonce": 9,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19838737000000000",
+                "balancePros": "0.019838737",
+                "nonce": 5,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999558273000000000",
+            "lockedPros": "204.999558273",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "broadcastHash": "0x90abc25d214991915965d2f1787f4e4dbedf66a0c0bcec59bf0ba52c9f8497ef",
+          "txHash": "0x90abc25d214991915965d2f1787f4e4dbedf66a0c0bcec59bf0ba52c9f8497ef",
+          "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0x90abc25d214991915965d2f1787f4e4dbedf66a0c0bcec59bf0ba52c9f8497ef",
+          "snapshotAfter": {
+            "blockNumber": "34730852",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1951494000000000",
+                "balancePros": "0.001951494",
+                "nonce": 52,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 6,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "4760000000000000",
+                "remainingWei": "15240000000000000",
+                "remainingPros": "0.01524"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19815485000000000",
+                "balancePros": "0.019815485",
+                "nonce": 9,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19838737000000000",
+                "balancePros": "0.019838737",
+                "nonce": 5,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999507328000000000",
+            "lockedPros": "204.999507328",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "outcome": "included",
+          "receipt": {
+            "blockNumber": "34730849",
+            "transactionIndex": 0,
+            "type": "0x53",
+            "status": 1,
+            "gasUsed": "50945",
+            "effectiveGasPriceWei": "1000000000",
+            "effectiveGasPriceGwei": "1.0",
+            "actualFeeWei": "50945000000000",
+            "actualFeePros": "0.000050945",
+            "payer": "0xe2931f39a866da63da7358cc558691b4d91ab100",
+            "senderDeltaWei": "0",
+            "senderDeltaPros": "0.0",
+            "sponsoredLogs": [
+              {
+                "sender": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "nonce": 51,
+                "reservedWei": "600000000000000",
+                "reservedPros": "0.0006",
+                "reason": 0
+              }
+            ]
+          }
+        },
+        {
+          "label": "a-gas-cap-1gwei",
+          "setup": "A run(1) gasLimit 500001 at maxFee 1 gwei (included decline, prefund fits balance)",
+          "sender": "A",
+          "senderAddress": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+          "kind": "sponsored-0x53",
+          "expect": {
+            "previewOk": false,
+            "reason": "GAS_CAP_EXCEEDED",
+            "status": 0,
+            "sponsored": false
+          },
+          "preview": {
+            "ok": false,
+            "reason": 4,
+            "reasonName": "GAS_CAP_EXCEEDED"
+          },
+          "gasLimit": "500001",
+          "maxFeePerGasWei": "1000000000",
+          "valueWei": "0",
+          "snapshotBefore": {
+            "blockNumber": "34730858",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1951494000000000",
+                "balancePros": "0.001951494",
+                "nonce": 52,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 6,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "4760000000000000",
+                "remainingWei": "15240000000000000",
+                "remainingPros": "0.01524"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19815485000000000",
+                "balancePros": "0.019815485",
+                "nonce": 9,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19838737000000000",
+                "balancePros": "0.019838737",
+                "nonce": 5,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999507328000000000",
+            "lockedPros": "204.999507328",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "broadcastHash": "0xf81e1e701ac4ca220e7a13b5c1f51baf3cf6e332363be30ca640312d2c470b16",
+          "txHash": "0xf81e1e701ac4ca220e7a13b5c1f51baf3cf6e332363be30ca640312d2c470b16",
+          "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0xf81e1e701ac4ca220e7a13b5c1f51baf3cf6e332363be30ca640312d2c470b16",
+          "snapshotAfter": {
+            "blockNumber": "34730863",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1919329000000000",
+                "balancePros": "0.001919329",
+                "nonce": 53,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 6,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "4760000000000000",
+                "remainingWei": "15240000000000000",
+                "remainingPros": "0.01524"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19815485000000000",
+                "balancePros": "0.019815485",
+                "nonce": 9,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19838737000000000",
+                "balancePros": "0.019838737",
+                "nonce": 5,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999507328000000000",
+            "lockedPros": "204.999507328",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "outcome": "included",
+          "receipt": {
+            "blockNumber": "34730861",
+            "transactionIndex": 0,
+            "type": "0x53",
+            "status": 0,
+            "gasUsed": "32165",
+            "effectiveGasPriceWei": "1000000000",
+            "effectiveGasPriceGwei": "1.0",
+            "actualFeeWei": "32165000000000",
+            "actualFeePros": "0.000032165",
+            "payer": "0xe2931f39a866da63da7358cc558691b4d91ab100",
+            "senderDeltaWei": "-32165000000000",
+            "senderDeltaPros": "-0.000032165",
+            "sponsoredLogs": []
+          }
+        },
+        {
+          "label": "a-approved-revert-2",
+          "setup": "A run(0) again: approved, app reverts, quota spent (reserve 0.0005)",
+          "sender": "A",
+          "senderAddress": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+          "kind": "sponsored-0x53",
+          "expect": {
+            "previewOk": true,
+            "reason": "OK",
+            "status": 0,
+            "sponsored": true
+          },
+          "preview": {
+            "ok": true,
+            "reason": 0,
+            "reasonName": "OK"
+          },
+          "gasLimit": "100000",
+          "maxFeePerGasWei": "5000000000",
+          "valueWei": "0",
+          "snapshotBefore": {
+            "blockNumber": "34730869",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1919329000000000",
+                "balancePros": "0.001919329",
+                "nonce": 53,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 6,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "4760000000000000",
+                "remainingWei": "15240000000000000",
+                "remainingPros": "0.01524"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19815485000000000",
+                "balancePros": "0.019815485",
+                "nonce": 9,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19838737000000000",
+                "balancePros": "0.019838737",
+                "nonce": 5,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999507328000000000",
+            "lockedPros": "204.999507328",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "broadcastHash": "0x22c6e00ac8c6671e565599395bdebed6295366ae39b563b6e2d4c28404cd931c",
+          "txHash": "0x22c6e00ac8c6671e565599395bdebed6295366ae39b563b6e2d4c28404cd931c",
+          "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0x22c6e00ac8c6671e565599395bdebed6295366ae39b563b6e2d4c28404cd931c",
+          "snapshotAfter": {
+            "blockNumber": "34730877",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1919329000000000",
+                "balancePros": "0.001919329",
+                "nonce": 54,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 7,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "5260000000000000",
+                "remainingWei": "14740000000000000",
+                "remainingPros": "0.01474"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19815485000000000",
+                "balancePros": "0.019815485",
+                "nonce": 9,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19838737000000000",
+                "balancePros": "0.019838737",
+                "nonce": 5,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999456416000000000",
+            "lockedPros": "204.999456416",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "outcome": "included",
+          "receipt": {
+            "blockNumber": "34730875",
+            "transactionIndex": 0,
+            "type": "0x53",
+            "status": 0,
+            "gasUsed": "50912",
+            "effectiveGasPriceWei": "1000000000",
+            "effectiveGasPriceGwei": "1.0",
+            "actualFeeWei": "50912000000000",
+            "actualFeePros": "0.000050912",
+            "payer": "0xe2931f39a866da63da7358cc558691b4d91ab100",
+            "senderDeltaWei": "0",
+            "senderDeltaPros": "0.0",
+            "sponsoredLogs": [
+              {
+                "sender": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "nonce": 53,
+                "reservedWei": "500000000000000",
+                "reservedPros": "0.0005",
+                "reason": 0
+              }
+            ]
+          }
+        },
+        {
+          "label": "b-fee-cap",
+          "setup": "B run(1) maxFee 11 gwei (repeat fee-cap, different sender)",
+          "sender": "B",
+          "senderAddress": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+          "kind": "sponsored-0x53",
+          "expect": {
+            "previewOk": false,
+            "reason": "FEE_CAP_EXCEEDED",
+            "status": 0,
+            "sponsored": false,
+            "allowPreInclusionRejection": true
+          },
+          "preview": {
+            "ok": false,
+            "reason": 5,
+            "reasonName": "FEE_CAP_EXCEEDED"
+          },
+          "gasLimit": "150000",
+          "maxFeePerGasWei": "11000000000",
+          "valueWei": "0",
+          "snapshotBefore": {
+            "blockNumber": "34730883",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1919329000000000",
+                "balancePros": "0.001919329",
+                "nonce": 54,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 7,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "5260000000000000",
+                "remainingWei": "14740000000000000",
+                "remainingPros": "0.01474"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19815485000000000",
+                "balancePros": "0.019815485",
+                "nonce": 9,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19838737000000000",
+                "balancePros": "0.019838737",
+                "nonce": 5,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999456416000000000",
+            "lockedPros": "204.999456416",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "outcome": "rejected",
+          "rpcError": "errcode: 165, errmsg: TX_SPONSOR_GASPRICE_TOO_HIGH",
+          "txHash": "0x8b58c53f32b2d8231b164051837593fbf04cee64a0b86fdf575aa727b859c7af",
+          "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0x8b58c53f32b2d8231b164051837593fbf04cee64a0b86fdf575aa727b859c7af",
+          "snapshotAfter": {
+            "blockNumber": "34730888",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1919329000000000",
+                "balancePros": "0.001919329",
+                "nonce": 54,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 7,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "5260000000000000",
+                "remainingWei": "14740000000000000",
+                "remainingPros": "0.01474"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19815485000000000",
+                "balancePros": "0.019815485",
+                "nonce": 9,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19838737000000000",
+                "balancePros": "0.019838737",
+                "nonce": 5,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999456416000000000",
+            "lockedPros": "204.999456416",
+            "vaultMaxGasPriceWei": "10000000000"
+          }
+        },
+        {
+          "label": "a-clean-80k-10gwei",
+          "setup": "A clean run(1), gasLimit 80000, maxFee 10 gwei (reserve 0.0008)",
+          "sender": "A",
+          "senderAddress": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+          "kind": "sponsored-0x53",
+          "expect": {
+            "previewOk": true,
+            "reason": "OK",
+            "status": 1,
+            "sponsored": true
+          },
+          "preview": {
+            "ok": true,
+            "reason": 0,
+            "reasonName": "OK"
+          },
+          "gasLimit": "80000",
+          "maxFeePerGasWei": "10000000000",
+          "valueWei": "0",
+          "snapshotBefore": {
+            "blockNumber": "34730891",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1919329000000000",
+                "balancePros": "0.001919329",
+                "nonce": 54,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 7,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "5260000000000000",
+                "remainingWei": "14740000000000000",
+                "remainingPros": "0.01474"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19815485000000000",
+                "balancePros": "0.019815485",
+                "nonce": 9,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19838737000000000",
+                "balancePros": "0.019838737",
+                "nonce": 5,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999456416000000000",
+            "lockedPros": "204.999456416",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "broadcastHash": "0x62ebce53a1dadca00c99ea99ba9c0963d90440d11897c96e76b25090131f4bde",
+          "txHash": "0x62ebce53a1dadca00c99ea99ba9c0963d90440d11897c96e76b25090131f4bde",
+          "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0x62ebce53a1dadca00c99ea99ba9c0963d90440d11897c96e76b25090131f4bde",
+          "snapshotAfter": {
+            "blockNumber": "34730899",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1919329000000000",
+                "balancePros": "0.001919329",
+                "nonce": 55,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 8,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "6060000000000000",
+                "remainingWei": "13940000000000000",
+                "remainingPros": "0.01394"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19815485000000000",
+                "balancePros": "0.019815485",
+                "nonce": 9,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19838737000000000",
+                "balancePros": "0.019838737",
+                "nonce": 5,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999405471000000000",
+            "lockedPros": "204.999405471",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "outcome": "included",
+          "receipt": {
+            "blockNumber": "34730898",
+            "transactionIndex": 0,
+            "type": "0x53",
+            "status": 1,
+            "gasUsed": "50945",
+            "effectiveGasPriceWei": "1000000000",
+            "effectiveGasPriceGwei": "1.0",
+            "actualFeeWei": "50945000000000",
+            "actualFeePros": "0.000050945",
+            "payer": "0xe2931f39a866da63da7358cc558691b4d91ab100",
+            "senderDeltaWei": "0",
+            "senderDeltaPros": "0.0",
+            "sponsoredLogs": [
+              {
+                "sender": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "nonce": 54,
+                "reservedWei": "800000000000000",
+                "reservedPros": "0.0008",
+                "reason": 0
+              }
+            ]
+          }
+        },
+        {
+          "label": "a-clean-75k-7gwei",
+          "setup": "A clean run(1), gasLimit 75000, maxFee 7 gwei (reserve 0.000525)",
+          "sender": "A",
+          "senderAddress": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+          "kind": "sponsored-0x53",
+          "expect": {
+            "previewOk": true,
+            "reason": "OK",
+            "status": 1,
+            "sponsored": true
+          },
+          "preview": {
+            "ok": true,
+            "reason": 0,
+            "reasonName": "OK"
+          },
+          "gasLimit": "75000",
+          "maxFeePerGasWei": "7000000000",
+          "valueWei": "0",
+          "snapshotBefore": {
+            "blockNumber": "34730905",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1919329000000000",
+                "balancePros": "0.001919329",
+                "nonce": 55,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 8,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "6060000000000000",
+                "remainingWei": "13940000000000000",
+                "remainingPros": "0.01394"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19815485000000000",
+                "balancePros": "0.019815485",
+                "nonce": 9,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19838737000000000",
+                "balancePros": "0.019838737",
+                "nonce": 5,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999405471000000000",
+            "lockedPros": "204.999405471",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "broadcastHash": "0xe78429308c5585ce1342456c86a73f775e21bd3ff8fc9275e7919e257366c856",
+          "txHash": "0xe78429308c5585ce1342456c86a73f775e21bd3ff8fc9275e7919e257366c856",
+          "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0xe78429308c5585ce1342456c86a73f775e21bd3ff8fc9275e7919e257366c856",
+          "snapshotAfter": {
+            "blockNumber": "34730913",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1919329000000000",
+                "balancePros": "0.001919329",
+                "nonce": 56,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 9,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "6585000000000000",
+                "remainingWei": "13415000000000000",
+                "remainingPros": "0.013415"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19815485000000000",
+                "balancePros": "0.019815485",
+                "nonce": 9,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19838737000000000",
+                "balancePros": "0.019838737",
+                "nonce": 5,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999354526000000000",
+            "lockedPros": "204.999354526",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "outcome": "included",
+          "receipt": {
+            "blockNumber": "34730911",
+            "transactionIndex": 0,
+            "type": "0x53",
+            "status": 1,
+            "gasUsed": "50945",
+            "effectiveGasPriceWei": "1000000000",
+            "effectiveGasPriceGwei": "1.0",
+            "actualFeeWei": "50945000000000",
+            "actualFeePros": "0.000050945",
+            "payer": "0xe2931f39a866da63da7358cc558691b4d91ab100",
+            "senderDeltaWei": "0",
+            "senderDeltaPros": "0.0",
+            "sponsoredLogs": [
+              {
+                "sender": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "nonce": 55,
+                "reservedWei": "525000000000000",
+                "reservedPros": "0.000525",
+                "reason": 0
+              }
+            ]
+          }
+        },
+        {
+          "label": "a-clean-120k-4gwei",
+          "setup": "A clean run(1), gasLimit 120000, maxFee 4 gwei (reserve 0.00048)",
+          "sender": "A",
+          "senderAddress": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+          "kind": "sponsored-0x53",
+          "expect": {
+            "previewOk": true,
+            "reason": "OK",
+            "status": 1,
+            "sponsored": true
+          },
+          "preview": {
+            "ok": true,
+            "reason": 0,
+            "reasonName": "OK"
+          },
+          "gasLimit": "120000",
+          "maxFeePerGasWei": "4000000000",
+          "valueWei": "0",
+          "snapshotBefore": {
+            "blockNumber": "34730918",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1919329000000000",
+                "balancePros": "0.001919329",
+                "nonce": 56,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 9,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "6585000000000000",
+                "remainingWei": "13415000000000000",
+                "remainingPros": "0.013415"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19815485000000000",
+                "balancePros": "0.019815485",
+                "nonce": 9,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19838737000000000",
+                "balancePros": "0.019838737",
+                "nonce": 5,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999354526000000000",
+            "lockedPros": "204.999354526",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "broadcastHash": "0xf76e563c089431d144f3c17e38d0dfa43a4350f2d1c5e630776a036498f6d3a8",
+          "txHash": "0xf76e563c089431d144f3c17e38d0dfa43a4350f2d1c5e630776a036498f6d3a8",
+          "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0xf76e563c089431d144f3c17e38d0dfa43a4350f2d1c5e630776a036498f6d3a8",
+          "snapshotAfter": {
+            "blockNumber": "34730925",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1919329000000000",
+                "balancePros": "0.001919329",
+                "nonce": 57,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 10,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "7065000000000000",
+                "remainingWei": "12935000000000000",
+                "remainingPros": "0.012935"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19815485000000000",
+                "balancePros": "0.019815485",
+                "nonce": 9,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19838737000000000",
+                "balancePros": "0.019838737",
+                "nonce": 5,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999303581000000000",
+            "lockedPros": "204.999303581",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "outcome": "included",
+          "receipt": {
+            "blockNumber": "34730922",
+            "transactionIndex": 0,
+            "type": "0x53",
+            "status": 1,
+            "gasUsed": "50945",
+            "effectiveGasPriceWei": "1000000000",
+            "effectiveGasPriceGwei": "1.0",
+            "actualFeeWei": "50945000000000",
+            "actualFeePros": "0.000050945",
+            "payer": "0xe2931f39a866da63da7358cc558691b4d91ab100",
+            "senderDeltaWei": "0",
+            "senderDeltaPros": "0.0",
+            "sponsoredLogs": [
+              {
+                "sender": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "nonce": 56,
+                "reservedWei": "480000000000000",
+                "reservedPros": "0.00048",
+                "reason": 0
+              }
+            ]
+          }
+        },
+        {
+          "label": "a-clean-90k-6gwei",
+          "setup": "A clean run(1), gasLimit 90000, maxFee 6 gwei (reserve 0.00054)",
+          "sender": "A",
+          "senderAddress": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+          "kind": "sponsored-0x53",
+          "expect": {
+            "previewOk": true,
+            "reason": "OK",
+            "status": 1,
+            "sponsored": true
+          },
+          "preview": {
+            "ok": true,
+            "reason": 0,
+            "reasonName": "OK"
+          },
+          "gasLimit": "90000",
+          "maxFeePerGasWei": "6000000000",
+          "valueWei": "0",
+          "snapshotBefore": {
+            "blockNumber": "34730930",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1919329000000000",
+                "balancePros": "0.001919329",
+                "nonce": 57,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 10,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "7065000000000000",
+                "remainingWei": "12935000000000000",
+                "remainingPros": "0.012935"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19815485000000000",
+                "balancePros": "0.019815485",
+                "nonce": 9,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19838737000000000",
+                "balancePros": "0.019838737",
+                "nonce": 5,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999303581000000000",
+            "lockedPros": "204.999303581",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "broadcastHash": "0xa12db1d53f03dedd6f072cb6df16450b4688ba86d6f9d125146b4dcbc8206aa9",
+          "txHash": "0xa12db1d53f03dedd6f072cb6df16450b4688ba86d6f9d125146b4dcbc8206aa9",
+          "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0xa12db1d53f03dedd6f072cb6df16450b4688ba86d6f9d125146b4dcbc8206aa9",
+          "snapshotAfter": {
+            "blockNumber": "34730936",
+            "accounts": {
+              "A": {
+                "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "balanceWei": "1919329000000000",
+                "balancePros": "0.001919329",
+                "nonce": 58,
+                "authorized": true,
+                "countLimit": 20,
+                "usedCount": 11,
+                "weiBudgetWei": "20000000000000000",
+                "usedWeiWei": "7605000000000000",
+                "remainingWei": "12395000000000000",
+                "remainingPros": "0.012395"
+              },
+              "B": {
+                "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+                "balanceWei": "19815485000000000",
+                "balancePros": "0.019815485",
+                "nonce": 9,
+                "authorized": true,
+                "countLimit": 5,
+                "usedCount": 3,
+                "weiBudgetWei": "10000000000000000",
+                "usedWeiWei": "10000000000000000",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              },
+              "C": {
+                "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+                "balanceWei": "19838737000000000",
+                "balancePros": "0.019838737",
+                "nonce": 5,
+                "authorized": false,
+                "countLimit": 0,
+                "usedCount": 0,
+                "weiBudgetWei": "0",
+                "usedWeiWei": "0",
+                "remainingWei": "0",
+                "remainingPros": "0.0"
+              }
+            },
+            "lockedWei": "204999252636000000000",
+            "lockedPros": "204.999252636",
+            "vaultMaxGasPriceWei": "10000000000"
+          },
+          "outcome": "included",
+          "receipt": {
+            "blockNumber": "34730934",
+            "transactionIndex": 0,
+            "type": "0x53",
+            "status": 1,
+            "gasUsed": "50945",
+            "effectiveGasPriceWei": "1000000000",
+            "effectiveGasPriceGwei": "1.0",
+            "actualFeeWei": "50945000000000",
+            "actualFeePros": "0.000050945",
+            "payer": "0xe2931f39a866da63da7358cc558691b4d91ab100",
+            "senderDeltaWei": "0",
+            "senderDeltaPros": "0.0",
+            "sponsoredLogs": [
+              {
+                "sender": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+                "nonce": 57,
+                "reservedWei": "540000000000000",
+                "reservedPros": "0.00054",
+                "reason": 0
+              }
+            ]
+          }
+        }
+      ],
+      "final": {
+        "blockNumber": "34730942",
+        "accounts": {
+          "A": {
+            "address": "0x5E1C12e438046FAF25E732AEf2d21556121E7323",
+            "balanceWei": "1919329000000000",
+            "balancePros": "0.001919329",
+            "nonce": 58,
+            "authorized": true,
+            "countLimit": 20,
+            "usedCount": 11,
+            "weiBudgetWei": "20000000000000000",
+            "usedWeiWei": "7605000000000000",
+            "remainingWei": "12395000000000000",
+            "remainingPros": "0.012395"
+          },
+          "B": {
+            "address": "0x6E1ce86C1E0f34494A6978b18a8D1fD4fD97e5a3",
+            "balanceWei": "19815485000000000",
+            "balancePros": "0.019815485",
+            "nonce": 9,
+            "authorized": true,
+            "countLimit": 5,
+            "usedCount": 3,
+            "weiBudgetWei": "10000000000000000",
+            "usedWeiWei": "10000000000000000",
+            "remainingWei": "0",
+            "remainingPros": "0.0"
+          },
+          "C": {
+            "address": "0xbD6b6b9770078f909Bf4e0D13B933e653d36d282",
+            "balanceWei": "19838737000000000",
+            "balancePros": "0.019838737",
+            "nonce": 5,
+            "authorized": false,
+            "countLimit": 0,
+            "usedCount": 0,
+            "weiBudgetWei": "0",
+            "usedWeiWei": "0",
+            "remainingWei": "0",
+            "remainingPros": "0.0"
+          }
+        },
+        "lockedWei": "204999252636000000000",
+        "lockedPros": "204.999252636",
+        "vaultMaxGasPriceWei": "10000000000"
+      },
+      "verdict": {
+        "allPassed": true,
+        "checks": [
+          {
+            "case": "b-exhausted-decline",
+            "check": "preview",
+            "ok": true
+          },
+          {
+            "case": "b-exhausted-decline",
+            "check": "included",
+            "ok": true
+          },
+          {
+            "case": "b-exhausted-decline",
+            "check": "status",
+            "ok": true
+          },
+          {
+            "case": "b-exhausted-decline",
+            "check": "sponsored-log",
+            "ok": true
+          },
+          {
+            "case": "b-exhausted-decline",
+            "check": "sender-paid-decline-gas",
+            "ok": true
+          },
+          {
+            "case": "b-exhausted-decline",
+            "check": "locked-delta",
+            "ok": true
+          },
+          {
+            "case": "b-exhausted-decline",
+            "check": "budget-unchanged",
+            "ok": true
+          },
+          {
+            "case": "a-clean-150k-10gwei",
+            "check": "preview",
+            "ok": true
+          },
+          {
+            "case": "a-clean-150k-10gwei",
+            "check": "included",
+            "ok": true
+          },
+          {
+            "case": "a-clean-150k-10gwei",
+            "check": "status",
+            "ok": true
+          },
+          {
+            "case": "a-clean-150k-10gwei",
+            "check": "sponsored-log",
+            "ok": true
+          },
+          {
+            "case": "a-clean-150k-10gwei",
+            "check": "sender-paid-nothing",
+            "ok": true
+          },
+          {
+            "case": "a-clean-150k-10gwei",
+            "check": "locked-delta",
+            "ok": true
+          },
+          {
+            "case": "c-spoof-claims-b",
+            "check": "preview",
+            "ok": true
+          },
+          {
+            "case": "c-spoof-claims-b",
+            "check": "included",
+            "ok": true
+          },
+          {
+            "case": "c-spoof-claims-b",
+            "check": "status",
+            "ok": true
+          },
+          {
+            "case": "c-spoof-claims-b",
+            "check": "sponsored-log",
+            "ok": true
+          },
+          {
+            "case": "c-spoof-claims-b",
+            "check": "sender-paid-decline-gas",
+            "ok": true
+          },
+          {
+            "case": "c-spoof-claims-b",
+            "check": "locked-delta",
+            "ok": true
+          },
+          {
+            "case": "c-spoof-claims-b",
+            "check": "budget-unchanged",
+            "ok": true
+          },
+          {
+            "case": "a-clean-80k-2gwei",
+            "check": "preview",
+            "ok": true
+          },
+          {
+            "case": "a-clean-80k-2gwei",
+            "check": "included",
+            "ok": true
+          },
+          {
+            "case": "a-clean-80k-2gwei",
+            "check": "status",
+            "ok": true
+          },
+          {
+            "case": "a-clean-80k-2gwei",
+            "check": "sponsored-log",
+            "ok": true
+          },
+          {
+            "case": "a-clean-80k-2gwei",
+            "check": "sender-paid-nothing",
+            "ok": true
+          },
+          {
+            "case": "a-clean-80k-2gwei",
+            "check": "locked-delta",
+            "ok": true
+          },
+          {
+            "case": "b-value-tamper",
+            "check": "preview",
+            "ok": true
+          },
+          {
+            "case": "b-value-tamper",
+            "check": "included",
+            "ok": true
+          },
+          {
+            "case": "b-value-tamper",
+            "check": "status",
+            "ok": true
+          },
+          {
+            "case": "b-value-tamper",
+            "check": "sponsored-log",
+            "ok": true
+          },
+          {
+            "case": "b-value-tamper",
+            "check": "sender-paid-decline-gas",
+            "ok": true
+          },
+          {
+            "case": "b-value-tamper",
+            "check": "locked-delta",
+            "ok": true
+          },
+          {
+            "case": "b-value-tamper",
+            "check": "budget-unchanged",
+            "ok": true
+          },
+          {
+            "case": "a-clean-100k-5gwei",
+            "check": "preview",
+            "ok": true
+          },
+          {
+            "case": "a-clean-100k-5gwei",
+            "check": "included",
+            "ok": true
+          },
+          {
+            "case": "a-clean-100k-5gwei",
+            "check": "status",
+            "ok": true
+          },
+          {
+            "case": "a-clean-100k-5gwei",
+            "check": "sponsored-log",
+            "ok": true
+          },
+          {
+            "case": "a-clean-100k-5gwei",
+            "check": "sender-paid-nothing",
+            "ok": true
+          },
+          {
+            "case": "a-clean-100k-5gwei",
+            "check": "locked-delta",
+            "ok": true
+          },
+          {
+            "case": "a-bad-target",
+            "check": "preview",
+            "ok": true
+          },
+          {
+            "case": "a-bad-target",
+            "check": "included",
+            "ok": true
+          },
+          {
+            "case": "a-bad-target",
+            "check": "status",
+            "ok": true
+          },
+          {
+            "case": "a-bad-target",
+            "check": "sponsored-log",
+            "ok": true
+          },
+          {
+            "case": "a-bad-target",
+            "check": "sender-paid-decline-gas",
+            "ok": true
+          },
+          {
+            "case": "a-bad-target",
+            "check": "locked-delta",
+            "ok": true
+          },
+          {
+            "case": "a-bad-target",
+            "check": "budget-unchanged",
+            "ok": true
+          },
+          {
+            "case": "a-clean-500k-1gwei",
+            "check": "preview",
+            "ok": true
+          },
+          {
+            "case": "a-clean-500k-1gwei",
+            "check": "included",
+            "ok": true
+          },
+          {
+            "case": "a-clean-500k-1gwei",
+            "check": "status",
+            "ok": true
+          },
+          {
+            "case": "a-clean-500k-1gwei",
+            "check": "sponsored-log",
+            "ok": true
+          },
+          {
+            "case": "a-clean-500k-1gwei",
+            "check": "sender-paid-nothing",
+            "ok": true
+          },
+          {
+            "case": "a-clean-500k-1gwei",
+            "check": "locked-delta",
+            "ok": true
+          },
+          {
+            "case": "c-clean-unauthorized",
+            "check": "preview",
+            "ok": true
+          },
+          {
+            "case": "c-clean-unauthorized",
+            "check": "included",
+            "ok": true
+          },
+          {
+            "case": "c-clean-unauthorized",
+            "check": "status",
+            "ok": true
+          },
+          {
+            "case": "c-clean-unauthorized",
+            "check": "sponsored-log",
+            "ok": true
+          },
+          {
+            "case": "c-clean-unauthorized",
+            "check": "sender-paid-decline-gas",
+            "ok": true
+          },
+          {
+            "case": "c-clean-unauthorized",
+            "check": "locked-delta",
+            "ok": true
+          },
+          {
+            "case": "c-clean-unauthorized",
+            "check": "budget-unchanged",
+            "ok": true
+          },
+          {
+            "case": "a-clean-200k-3gwei",
+            "check": "preview",
+            "ok": true
+          },
+          {
+            "case": "a-clean-200k-3gwei",
+            "check": "included",
+            "ok": true
+          },
+          {
+            "case": "a-clean-200k-3gwei",
+            "check": "status",
+            "ok": true
+          },
+          {
+            "case": "a-clean-200k-3gwei",
+            "check": "sponsored-log",
+            "ok": true
+          },
+          {
+            "case": "a-clean-200k-3gwei",
+            "check": "sender-paid-nothing",
+            "ok": true
+          },
+          {
+            "case": "a-clean-200k-3gwei",
+            "check": "locked-delta",
+            "ok": true
+          },
+          {
+            "case": "a-gas-cap-1gwei",
+            "check": "preview",
+            "ok": true
+          },
+          {
+            "case": "a-gas-cap-1gwei",
+            "check": "included",
+            "ok": true
+          },
+          {
+            "case": "a-gas-cap-1gwei",
+            "check": "status",
+            "ok": true
+          },
+          {
+            "case": "a-gas-cap-1gwei",
+            "check": "sponsored-log",
+            "ok": true
+          },
+          {
+            "case": "a-gas-cap-1gwei",
+            "check": "sender-paid-decline-gas",
+            "ok": true
+          },
+          {
+            "case": "a-gas-cap-1gwei",
+            "check": "locked-delta",
+            "ok": true
+          },
+          {
+            "case": "a-gas-cap-1gwei",
+            "check": "budget-unchanged",
+            "ok": true
+          },
+          {
+            "case": "a-approved-revert-2",
+            "check": "preview",
+            "ok": true
+          },
+          {
+            "case": "a-approved-revert-2",
+            "check": "included",
+            "ok": true
+          },
+          {
+            "case": "a-approved-revert-2",
+            "check": "status",
+            "ok": true
+          },
+          {
+            "case": "a-approved-revert-2",
+            "check": "sponsored-log",
+            "ok": true
+          },
+          {
+            "case": "a-approved-revert-2",
+            "check": "sender-paid-nothing",
+            "ok": true
+          },
+          {
+            "case": "a-approved-revert-2",
+            "check": "locked-delta",
+            "ok": true
+          },
+          {
+            "case": "b-fee-cap",
+            "check": "preview",
+            "ok": true
+          },
+          {
+            "case": "b-fee-cap",
+            "check": "pre-inclusion-rejection-allowed",
+            "ok": true
+          },
+          {
+            "case": "b-fee-cap",
+            "check": "budget-unchanged",
+            "ok": true
+          },
+          {
+            "case": "a-clean-80k-10gwei",
+            "check": "preview",
+            "ok": true
+          },
+          {
+            "case": "a-clean-80k-10gwei",
+            "check": "included",
+            "ok": true
+          },
+          {
+            "case": "a-clean-80k-10gwei",
+            "check": "status",
+            "ok": true
+          },
+          {
+            "case": "a-clean-80k-10gwei",
+            "check": "sponsored-log",
+            "ok": true
+          },
+          {
+            "case": "a-clean-80k-10gwei",
+            "check": "sender-paid-nothing",
+            "ok": true
+          },
+          {
+            "case": "a-clean-80k-10gwei",
+            "check": "locked-delta",
+            "ok": true
+          },
+          {
+            "case": "a-clean-75k-7gwei",
+            "check": "preview",
+            "ok": true
+          },
+          {
+            "case": "a-clean-75k-7gwei",
+            "check": "included",
+            "ok": true
+          },
+          {
+            "case": "a-clean-75k-7gwei",
+            "check": "status",
+            "ok": true
+          },
+          {
+            "case": "a-clean-75k-7gwei",
+            "check": "sponsored-log",
+            "ok": true
+          },
+          {
+            "case": "a-clean-75k-7gwei",
+            "check": "sender-paid-nothing",
+            "ok": true
+          },
+          {
+            "case": "a-clean-75k-7gwei",
+            "check": "locked-delta",
+            "ok": true
+          },
+          {
+            "case": "a-clean-120k-4gwei",
+            "check": "preview",
+            "ok": true
+          },
+          {
+            "case": "a-clean-120k-4gwei",
+            "check": "included",
+            "ok": true
+          },
+          {
+            "case": "a-clean-120k-4gwei",
+            "check": "status",
+            "ok": true
+          },
+          {
+            "case": "a-clean-120k-4gwei",
+            "check": "sponsored-log",
+            "ok": true
+          },
+          {
+            "case": "a-clean-120k-4gwei",
+            "check": "sender-paid-nothing",
+            "ok": true
+          },
+          {
+            "case": "a-clean-120k-4gwei",
+            "check": "locked-delta",
+            "ok": true
+          },
+          {
+            "case": "a-clean-90k-6gwei",
+            "check": "preview",
+            "ok": true
+          },
+          {
+            "case": "a-clean-90k-6gwei",
+            "check": "included",
+            "ok": true
+          },
+          {
+            "case": "a-clean-90k-6gwei",
+            "check": "status",
+            "ok": true
+          },
+          {
+            "case": "a-clean-90k-6gwei",
+            "check": "sponsored-log",
+            "ok": true
+          },
+          {
+            "case": "a-clean-90k-6gwei",
+            "check": "sender-paid-nothing",
+            "ok": true
+          },
+          {
+            "case": "a-clean-90k-6gwei",
+            "check": "locked-delta",
+            "ok": true
+          }
+        ]
+      }
+    }
+  }
 }

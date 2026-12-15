@@ -20,13 +20,48 @@ before anything is broadcast.
 - **Interface:** `ISponsor.willPay` with the protocol-fixed selector
   `0x1e0cf379` (asserted in tests), 8-field `PaymentContext` as documented
   for Atlantic v0.19.0.
-- **Status:** deployed and configured (allowlist + A/B budgets, C zero
-  quota) with the vault gas-price cap set to **10 gwei** via
-  `setVaultMaxGasPrice` (verified: `SponsorRegistry.maxGasPriceOf` =
-  10 gwei). Locking the Event Treasury PROS (~205 PROS water-level tier at
-  10 gwei) is the remaining funding step; `lockedBalanceOf` is still 0, so
-  the contract does not sponsor live traffic until funded above the water
-  level.
+- **Status: funded and live.** Vault gas-price cap set to **10 gwei** via
+  `setVaultMaxGasPrice` (verified `maxGasPriceOf` = 10 gwei); after a
+  source + deployed-bytecode audit, the Event Treasury locked **205 PROS**
+  into SponsorRegistry for this sponsor on 2026-12-15 (lock tx
+  `0x6453cb62a8afaface1a963e0fb280f64ed4299315aceff597ecc6cb21ead2ad8`,
+  block 34725652). A 28-transaction own-sponsor proof sequence then ran
+  against the funded vault (locked 205 → 204.999252636 PROS, exactly the
+  sponsored gas settled; see [SUBMISSION_PROOF.md](SUBMISSION_PROOF.md)).
+- **Live status page:** [`docs/index.html`](docs/index.html) — static page
+  reading `lockedBalanceOf`, `maxGasPriceOf` and A/B budgets live from the
+  Atlantic RPC (GitHub Pages: https://neqro.github.io/pharos-quota-sponsor/
+  once Pages is enabled for `main`/`docs`).
+
+## Architecture
+
+```
+sender signs 0x53 tx (payer = QuotaSponsor, payerData untrusted)
+        │
+        ▼
+node admission ── vault cap check (maxGasPriceOf = 10 gwei)
+        │          └─ over-cap fee rejected pre-inclusion
+        ▼
+node calls QuotaSponsor.willPay(ctx) AS the sender
+        │   identity: ctx.sender == msg.sender (payerData never read)
+        │   allowlist (target, selector) · caps (value/gas/fee)
+        │   quota: count + wei budget, reserve gasLimit*maxFeePerGas
+        ├─ decline → return false (+ checkPayment reason code)
+        │            target does not run, sender pays gas, quota intact
+        └─ approve → consume quota in accounts[sender] only,
+                     emit Sponsored(sender, nonce, reservedWei, reason)
+        ▼
+target call executes (may revert — quota stays spent)
+        ▼
+SponsorRegistry settles actual gasUsed * effectiveGasPrice
+from the locked vault; sender balance unchanged
+```
+
+Components: `QuotaSponsor` (policy + vault wrappers) →
+`SponsorRegistry 0x6971878d08a820dcd2ac83a879752788ade4f6c5` (vault) →
+allowlisted target `ReferenceApp 0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983`.
+Owner admin (grant/revoke/reset, allowlist, caps, pause, vault exit) is
+never reachable from `willPay`.
 
 ## Policy
 
@@ -183,14 +218,52 @@ windows, no cooldown, no global counter, decline-by-return with a
 
 ## Boundary evidence
 
-On-chain boundary proof against the organizers' ChallengeSponsor
-(cohort_45 A/B/C, starter-kit katas, 2026-12-14): identity/`payerData`
-spoof and value-tamper declines charged to the sender with legit budgets
-intact, a clean B sponsored control, and an approved-but-reverting call
-that still spent A's quota — both kata verdicts `allPassed`. Full table
-with tx hashes, blocks, budget ledger and fee attribution:
-[SUBMISSION_PROOF.md](SUBMISSION_PROOF.md); machine-readable record:
-[evidence.json](evidence.json).
+Two on-chain layers, full tables in [SUBMISSION_PROOF.md](SUBMISSION_PROOF.md),
+machine-readable record in [evidence.json](evidence.json):
+
+1. **Vs ChallengeSponsor** (2026-12-14, starter-kit katas 01+02, both
+   `allPassed`): `payerData` spoof + value-tamper declines charged to the
+   sender with legit budgets intact, clean B control, approved-but-
+   reverting call still spending quota.
+2. **Vs our own funded sponsor** (2026-12-15, 28 txs,
+   `scripts/own-sponsor-proof.mjs`): every decline class (spoof ×2,
+   value tamper ×2, bad selector, bad target, fee cap ×2 pre-inclusion,
+   gas cap ×2, unauthorized, quota-exhausted), 13 sponsored executions
+   with varied gasLimit/maxFeePerGas interleaved with declines, B driven
+   to exact wei-budget exhaustion (0 remaining at 3/5 count), foreign
+   `willPay` returning false, and an undersized-gasLimit OOG consuming
+   nothing. Locked balance fell by exactly the sponsored gas settled
+   (205 → 204.999252636 PROS); declines never moved budgets or vault.
+   A ends at 11/20 count, 0.012395 PROS remaining — headroom for demos.
+
+## Deployment record
+
+| Step | Tx | Block |
+|---|---|---:|
+| Deploy QuotaSponsor `0xe293…a100` | `0xafe7369a7803c9adf8df0f9af96792914565be1781aeb41e0785b5c3da121237` | 34691806 |
+| Allowlist ReferenceApp `run(uint256)` | `0x5d5197bc546d74168e6cea6f57c856919b32c6e88fdea17d3a987dca7bbd2c91` | — |
+| Grant A 20 / 0.02 PROS | `0x609a54f2b4fe8dd9e26dc311581bd910435370cea371ca3323a6e0305ff28f32` | — |
+| Grant B 5 / 0.01 PROS | `0x4f2b88a5065a52fa7b410041ae6b02a039b6688810c531d0678d57255192c2b7` | — |
+| `setVaultMaxGasPrice(10 gwei)` | `0xf40213c7a3c3b6329de0d886d1cc4aa1700c215f1bfa40a2f5a03d69245becc9` | — |
+| Event Treasury locks 205 PROS | `0x6453cb62a8afaface1a963e0fb280f64ed4299315aceff597ecc6cb21ead2ad8` | 34725652 |
+
+Code size 6,091 bytes; owner/caps/allowlist/budgets read back on-chain
+(see `deployment.json`). Superseded first deployment (no vault wrappers):
+`0x9649e9b2fec5508e7ce74d99c00dea1ee1ef671e`.
+
+## Tests
+
+`forge test`: **30 passed, 0 failed** (re-run 2026-12-15) — policy
+boundaries with fabricated PaymentContexts plus 8 vault-wrapper tests
+against a mock registry. Zero external dependencies (no forge-std).
+
+## Vault lifecycle
+
+Lock 205 PROS (done) → judging (vault stays locked; only actual
+sponsored gas settles out) → owner `withdraw()` (full-balance exit;
+sponsorship stops while pending) → registry withdraw delay → `claim()`
+sweeps to owner → remaining PROS returned to Event Treasury
+`0xAD03fE9B8b61a5b8a840F092E993370e214cEC6B`.
 
 ## Layout
 
@@ -199,7 +272,10 @@ src/ISponsor.sol        protocol interface (selector 0x1e0cf379)
 src/QuotaSponsor.sol    the policy contract
 test/QuotaSponsor.t.sol 30 Foundry unit tests, fabricated PaymentContexts
 scripts/deploy.py       preflight + deploy/configure/verify (stdlib only)
+scripts/own-sponsor-proof.mjs  28-tx own-sponsor proof sequence (phases 1+2)
 deployment.json         on-chain deployment + configuration record
-SUBMISSION_PROOF.md     boundary evidence vs ChallengeSponsor
-evidence.json           kit proof-pack record (5 confirmed txs)
+SUBMISSION_PROOF.md     judge-grade proof: threat model + full tx tables
+evidence.json           kata proof-pack + own-sponsor snapshots per case
+own-sponsor-evidence*.json  raw phase 1/2 script output
+docs/index.html         live status page (Atlantic RPC reads, no deps)
 ```
