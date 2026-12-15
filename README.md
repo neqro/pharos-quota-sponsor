@@ -28,10 +28,15 @@ before anything is broadcast.
   block 34725652). A 28-transaction own-sponsor proof sequence then ran
   against the funded vault (locked 205 → 204.999252636 PROS, exactly the
   sponsored gas settled; see [SUBMISSION_PROOF.md](SUBMISSION_PROOF.md)).
-- **Live status page:** [`docs/index.html`](docs/index.html) — static page
-  reading `lockedBalanceOf`, `maxGasPriceOf` and A/B budgets live from the
-  Atlantic RPC (GitHub Pages: https://neqro.github.io/pharos-quota-sponsor/
-  once Pages is enabled for `main`/`docs`).
+- **Live status page:** https://neqro.github.io/pharos-quota-sponsor/ —
+  static page ([`docs/index.html`](docs/index.html)) reading
+  `lockedBalanceOf`, `maxGasPriceOf` and A/B budgets live from the
+  Atlantic RPC, with the full 28-transaction proof table.
+- **Proof at a glance:** starter-kit katas vs ChallengeSponsor both
+  `allPassed`; 28-transaction sequence vs our own funded sponsor (every
+  decline class, 13 sponsored executions, B driven to exact budget
+  exhaustion); 30/30 Foundry tests. Judge-grade detail:
+  [SUBMISSION_PROOF.md](SUBMISSION_PROOF.md).
 
 ## Architecture
 
