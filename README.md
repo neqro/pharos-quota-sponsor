@@ -31,7 +31,9 @@ before anything is broadcast.
 - **Live status page:** https://neqro.github.io/pharos-quota-sponsor/ —
   static page ([`docs/index.html`](docs/index.html)) reading
   `lockedBalanceOf`, `maxGasPriceOf` and A/B budgets live from the
-  Atlantic RPC, with the full 28-transaction proof table.
+  Atlantic RPC, with an interactive scenario simulator (live `checkPayment` previews:
+  clean approval, payerData spoof, quota exhaustion, value/fee/gas caps,
+  allowlist) and the full 28-transaction proof table.
 - **Proof at a glance:** starter-kit katas vs ChallengeSponsor both
   `allPassed`; 28-transaction sequence vs our own funded sponsor (every
   decline class, 13 sponsored executions, B driven to exact budget

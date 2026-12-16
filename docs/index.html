@@ -11,6 +11,12 @@ th{background:#eef2f5} .cards{display:flex;gap:1rem;flex-wrap:wrap}
 .card{border:1px solid #d5dde3;border-radius:8px;padding:1rem;min-width:220px;flex:1}
 .card b{font-size:1.3rem;display:block} .muted{color:#5b6b78;font-size:.9rem}
 a{color:#0b5cad} h2{margin-top:2rem}
+.simbtns{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0}
+.simbtns button{font:inherit;font-size:.9rem;padding:.5rem .8rem;border:1px solid #b9c6d0;border-radius:8px;background:#f4f8fb;cursor:pointer}
+.simbtns button:hover{background:#e4eef6} .simbtns button:disabled{opacity:.55;cursor:wait}
+#simresult{border:1px solid #d5dde3;border-radius:8px;padding:1rem;min-height:3.2rem;background:#fbfcfd}
+#simresult .verdict{font-size:1.15rem;font-weight:700}
+.ok{color:#0a7a42} .no{color:#b3261e}
 </style></head><body>
 <h1>QuotaSponsor — per-sender quota policy for Pharos native sponsored txs</h1>
 <p>Track 1 (custom <code>willPay</code> policy contract) entry for the Pharos
@@ -32,6 +38,15 @@ Allowlisted target: ReferenceApp <code>0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c098
 <div class="card">B budget remaining<b id="budgetB">0 PROS</b><span class="muted" id="countB">3/5 tx used (wei budget exhausted)</span></div>
 </div>
 <p class="muted" id="livestat">Showing last-known values (2026-12-15 proof sequence); attempting live Atlantic RPC read…</p>
+<h2>Try the policy live — scenario simulator</h2>
+<p>Each button builds a real <code>PaymentContext</code> and calls the deployed
+sponsor's read-only <code>checkPayment(ctx)</code> on Atlantic RPC from your
+browser — the exact evaluation <code>willPay</code> runs before sponsoring.
+No wallet, no keys, no transaction, nothing is consumed. Accounts:
+A authorized with budget headroom, B authorized but wei budget exactly
+exhausted, C unauthorized (zero quota).</p>
+<div class="simbtns" id="simbtns"></div>
+<div id="simresult"><span class="muted">Pick a scenario — the verdict below comes live from the contract, not from this page.</span></div>
 <h2>Proof sequence vs the funded sponsor (2026-12-15)</h2>
 <p>28 transactions: every decline class, 13 sponsored executions with varied
 gasLimit/maxFeePerGas interleaved with declines, B driven to exact wei-budget
@@ -111,4 +126,63 @@ const wei2pros=h=>{const v=BigInt(h);const s=(Number(v/10n**12n)/1e6).toString()
     document.getElementById('livestat').textContent='Live RPC unreachable from your browser; showing last-known values from the 2026-12-15 proof sequence.';
   }
 })();
+// ---- scenario simulator: hand-rolled ABI encoding of
+// checkPayment((uint256,address,uint64,uint64,uint256,uint256,(address,uint256,bytes)[],bytes))
+// selector 0xba6e0dc6; verified byte-identical to ethers encoding.
+const APP='0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983';
+const C='0xbd6b6b9770078f909bf4e0d13b933e653d36d282';
+const RUN1='0xa444f5e9'+'0'.repeat(63)+'1'; // ReferenceApp.run(1)
+const REASONS=['OK','PAUSED','NOT_ALLOWLISTED','VALUE_TOO_HIGH','GAS_CAP_EXCEEDED',
+  'FEE_CAP_EXCEEDED','QUOTA_EXHAUSTED','MALFORMED_CONTEXT','UNAUTHORIZED'];
+const word=v=>BigInt(v).toString(16).padStart(64,'0');
+const addrW=a=>a.slice(2).toLowerCase().padStart(64,'0');
+function bytesTail(hex){const h=hex.startsWith('0x')?hex.slice(2):hex;
+  const pad=(64-(h.length%64))%64;return word(h.length/2)+h.padEnd(h.length+pad,'0');}
+function encodeCheckPayment(o){
+  const callTail=addrW(o.to||APP)+word(o.value||0n)+word(96)+bytesTail(o.data||RUN1);
+  const callsTail=word(1)+word(32)+callTail;
+  const head=word(688689)+addrW(o.sender)+word(0)+word(o.gasLimit||150000n)
+    +word((o.feeGwei||10n)*1000000000n)+word(0)+word(256)+word(256+callsTail.length/2);
+  return '0xba6e0dc6'+word(32)+head+callsTail+bytesTail(o.payerData||'0x');
+}
+const SCENARIOS=[
+ {label:'✅ A — clean sponsored run(1)', sender:A,
+  desc:'A (authorized, headroom left) calls allowlisted ReferenceApp.run(1), 150k gas / 10 gwei, value 0.'},
+ {label:'🕵️ C spoofs A via payerData', sender:C, payerData:A,
+  desc:'C (unauthorized) claims to be A in the untrusted payerData. Identity binds to the real sender, payerData is never read.'},
+ {label:'🪫 B — quota exhausted', sender:B,
+  desc:'B is authorized but its wei budget was driven to exactly 0 in the proof sequence (3/5 count left).'},
+ {label:'💸 A — value tamper (1 wei)', sender:A, value:1n,
+  desc:'A attaches 1 wei of call value. Value cap is 0: the sponsor pays gas, never value.'},
+ {label:'⛽ A — fee cap exceeded (11 gwei)', sender:A, feeGwei:11n,
+  desc:'A sets maxFeePerGas 11 gwei against the 10 gwei policy/vault cap.'},
+ {label:'🎯 A — bad target', sender:A, to:SPONSOR,
+  desc:'A targets the sponsor contract itself instead of the allowlisted ReferenceApp.'},
+ {label:'🔀 A — bad selector', sender:A, data:'0xdeadbeef'+'00'.repeat(32),
+  desc:'A calls ReferenceApp with a non-allowlisted selector 0xdeadbeef.'},
+ {label:'🧯 A — gas cap exceeded (500,001)', sender:A, gasLimit:500001n,
+  desc:'A requests gasLimit 500,001 against the 500,000 per-call cap.'},
+];
+const btnBox=document.getElementById('simbtns'), out=document.getElementById('simresult');
+for(const s of SCENARIOS){
+  const b=document.createElement('button'); b.textContent=s.label;
+  b.onclick=async()=>{
+    [...btnBox.children].forEach(x=>x.disabled=true);
+    out.innerHTML='<span class="muted">Calling checkPayment on Atlantic…</span>';
+    try{
+      const raw=await call(SPONSOR,encodeCheckPayment(s));
+      const ok=BigInt('0x'+raw.slice(2,66))!==0n;
+      const reason=Number(BigInt('0x'+raw.slice(66,130)));
+      out.innerHTML='<div class="verdict '+(ok?'ok':'no')+'">'+(ok?'✅ SPONSOR':'❌ DECLINE')
+        +' — reason '+reason+' ('+REASONS[reason]+')</div><div>'+s.desc+'</div>'
+        +'<div class="muted">Live eth_call result just now · read-only preview, no quota consumed.</div>';
+    }catch(e){
+      out.innerHTML='<div class="verdict no">RPC unreachable</div><div class="muted">'
+        +'Could not reach Atlantic RPC from your browser ('+e.message+'). '
+        +'Expected from the 2026-12-15 proof: see the table below.</div>';
+    }
+    [...btnBox.children].forEach(x=>x.disabled=false);
+  };
+  btnBox.appendChild(b);
+}
 </script></body></html>
