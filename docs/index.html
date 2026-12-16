@@ -38,6 +38,24 @@ Allowlisted target: ReferenceApp <code>0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c098
 <div class="card">B budget remaining<b id="budgetB">0 PROS</b><span class="muted" id="countB">3/5 tx used (wei budget exhausted)</span></div>
 </div>
 <p class="muted" id="livestat">Showing last-known values (2026-12-15 proof sequence); attempting live Atlantic RPC read…</p>
+<h2 id="demo">Demo video (88s)</h2>
+<p>Problem, policy design, live simulator verdicts, and the 28-transaction
+proof against the funded sponsor — in under ninety seconds.</p>
+<video id="demovideo" controls preload="none" style="width:100%;max-width:960px;height:auto;border:1px solid #d5dde3;border-radius:8px;background:#000"></video>
+<p><button id="demoload" style="font:inherit;padding:.5rem .9rem;border:1px solid #b9c6d0;border-radius:8px;background:#f4f8fb;cursor:pointer">▶ Load &amp; play demo video (2.2 MB)</button></p>
+<script>
+document.getElementById('demoload').addEventListener('click',function(){
+  var btn=this; btn.disabled=true; btn.textContent='Loading…';
+  var s=document.createElement('script'); s.src='demo-data.js';
+  s.onload=function(){
+    var v=document.getElementById('demovideo');
+    v.src='data:video/mp4;base64,'+window.DEMO_MP4_B64;
+    btn.remove(); v.play();
+  };
+  s.onerror=function(){ btn.disabled=false; btn.textContent='Load failed — retry'; };
+  document.body.appendChild(s);
+});
+</script>
 <h2>Try the policy live — scenario simulator</h2>
 <p>Each button builds a real <code>PaymentContext</code> and calls the deployed
 sponsor's read-only <code>checkPayment(ctx)</code> on Atlantic RPC from your
